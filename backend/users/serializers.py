@@ -58,3 +58,14 @@ class StaffCreateSerializer(_PasswordValidationMixin, serializers.ModelSerialize
 
     def create(self, validated_data):
         return User.objects.create_user(**validated_data)
+
+
+class StaffUpdateSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = ("first_name", "last_name", "phone", "role", "is_active")
+
+    def validate_role(self, value):
+        if value == User.Role.GUEST:
+            raise serializers.ValidationError("Staff cannot be changed to guest.")
+        return value

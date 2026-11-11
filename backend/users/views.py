@@ -3,14 +3,19 @@ import os
 
 from django.db import transaction
 from rest_framework import status
-from rest_framework.generics import ListCreateAPIView
+from rest_framework.generics import ListCreateAPIView, RetrieveUpdateDestroyAPIView
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from .models import User
 from .permissions import IsAdminRole
-from .serializers import AdminSetupSerializer, StaffCreateSerializer, UserSerializer
+from .serializers import (
+    AdminSetupSerializer,
+    StaffCreateSerializer,
+    UserSerializer,
+    StaffUpdateSerializer,
+)
 
 
 def admin_exists():
@@ -69,3 +74,49 @@ class UserListCreateView(ListCreateAPIView):
         serializer.is_valid(raise_exception=True)
         user = serializer.save()
         return Response(UserSerializer(user).data, status=status.HTTP_201_CREATED)
+
+
+class UserDetailView(RetrieveUpdateDestroyAPIView):
+    permission_classes = [IsAdminRole]
+    queryset = User.objects.all()
+    http_method_names = ["get", "patch", "delete", "head", "options"]
+
+    def get_serializer_class(self):
+        if self.request.method == "PATCH":
+            return StaffUpdateSerializer
+        return UserSerializer
+
+    def update(self, request, *args, **kwargs):
+        target = self.get_object()
+        serializer = self.get_serializer(target, data=request.data, partial=True)
+        serializer.is_valid(raise_exception=True)
+
+        if target.pk == request.user.pk:
+            data = serializer.validated_data
+            changes_role = "role" in data and data["role"] != target.role
+            deactivates = data.get("is_active") is False
+            if changes_role or deactivates:
+                return Response(
+                    {
+                        "detail": "You cannot change your own role or deactivate yourself."
+                    },
+                    status=status.HTTP_403_FORBIDDEN,
+                )
+
+        user = serializer.save()
+        return Response(UserSerializer(user).data)
+
+    def destroy(self, request, *args, **kwargs):
+        target = self.get_object()
+        if target.pk == request.user.pk:
+            return Response(
+                {"detail": "You cannot delete yourself."},
+                status=status.HTTP_403_FORBIDDEN,
+            )
+        if target.is_active:
+            return Response(
+                {"detail": "Deactivate the user before deleting."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        target.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
