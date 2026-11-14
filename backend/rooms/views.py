@@ -14,7 +14,7 @@ class RoomViewSet(viewsets.ModelViewSet):
 
     def get_queryset(self):
         qs = Room.objects.all()
-        # სტუმარი ხედავს მხოლოდ აქტიურ ოთახებს
+
         if self.request.user.role == User.Role.GUEST:
             qs = qs.filter(is_active=True)
         return qs

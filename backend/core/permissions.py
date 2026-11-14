@@ -17,6 +17,7 @@ def has_role(*roles):
 IsAdminRole = has_role(User.Role.ADMIN)
 IsReceptionRole = has_role(User.Role.ADMIN, User.Role.RECEPTIONIST)
 IsStaffRole = has_role(User.Role.ADMIN, User.Role.RECEPTIONIST, User.Role.HOUSEKEEPING)
+IsGuestOrReception = has_role(User.Role.GUEST, User.Role.ADMIN, User.Role.RECEPTIONIST)
 
 
 class IsAdminOrReadOnly(BasePermission):
