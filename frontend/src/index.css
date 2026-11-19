@@ -176,6 +176,46 @@ textarea {
   color: #991b1b;
 }
 
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.inline {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+.inline label {
+  margin-bottom: 0;
+}
+h3 {
+  font-size: 15px;
+  margin: 20px 0 8px;
+}
+.choices {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+.choice {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  color: #111827;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.choice.selected {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
 @media (max-width: 600px) {
   .grid {
     grid-template-columns: 1fr;
