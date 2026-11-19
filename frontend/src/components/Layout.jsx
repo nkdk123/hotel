@@ -3,6 +3,7 @@ import { useAuth } from "../auth";
 
 // მენიუს ელემენტები და ვის უჩანს
 const NAV = [
+  { to: "/bookings", label: "Bookings", roles: ["admin", "receptionist"] },
   { to: "/rooms", label: "Rooms", roles: ["admin", "receptionist", "housekeeping"] },
   { to: "/users", label: "Staff", roles: ["admin"] },
 ];

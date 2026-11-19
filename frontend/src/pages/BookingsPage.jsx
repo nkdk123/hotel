@@ -1,0 +1,117 @@
+import { useEffect, useState } from "react";
+import { api, errorMessages } from "../api";
+
+const TABS = [
+  { value: "confirmed", label: "Upcoming" },
+  { value: "checked_in", label: "In house" },
+  { value: "checked_out", label: "Checked out" },
+  { value: "cancelled", label: "Cancelled" },
+  { value: "", label: "All" },
+];
+
+export default function BookingsPage() {
+  const [status, setStatus] = useState("confirmed");
+  const [bookings, setBookings] = useState([]);
+  const [loadError, setLoadError] = useState("");
+  const [actionError, setActionError] = useState("");
+  const [reloadKey, setReloadKey] = useState(0);
+
+  // სიის ჩატვირთვა: ყოველ ჯერზე, როცა ტაბი ან reloadKey იცვლება
+  useEffect(() => {
+    let cancelled = false;
+    const query = status ? `?status=${status}` : "";
+    api(`/bookings/${query}`)
+      .then((data) => {
+        if (!cancelled) {
+          setBookings(data);
+          setLoadError("");
+        }
+      })
+      .catch((err) => {
+        if (!cancelled) setLoadError(errorMessages(err).join(" "));
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [status, reloadKey]);
+
+  // მოქმედება ჯავშანზე: check-in, check-out ან cancel
+  const run = async (booking, action) => {
+    if (action === "cancel" && !window.confirm("Cancel this booking?")) return;
+    setActionError("");
+    try {
+      await api(`/bookings/${booking.id}/${action}/`, { method: "POST" });
+      setReloadKey((k) => k + 1);
+    } catch (err) {
+      setActionError(errorMessages(err).join(" "));
+    }
+  };
+
+  return (
+    <section className="card">
+      <h2>Bookings</h2>
+
+      <div className="tabs">
+        {TABS.map((t) => (
+          <button key={t.label} className={status === t.value ? "active" : ""} onClick={() => setStatus(t.value)}>
+            {t.label}
+          </button>
+        ))}
+      </div>
+
+      {loadError && <p className="error">{loadError}</p>}
+      {actionError && <p className="error">{actionError}</p>}
+
+      <table>
+        <thead>
+          <tr>
+            <th>Guest</th>
+            <th>Room</th>
+            <th>Dates</th>
+            <th>Guests</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {bookings.map((b) => (
+            <tr key={b.id}>
+              <td>
+                {[b.guest.first_name, b.guest.last_name].filter(Boolean).join(" ") || b.guest.email}
+                <div className="muted small">{b.guest.phone || b.guest.email}</div>
+              </td>
+              <td>{b.room.number}</td>
+              <td>
+                {b.check_in_date} → {b.check_out_date}
+              </td>
+              <td>{b.guests_count}</td>
+              <td>{b.total_price}</td>
+              <td>
+                <span className={`badge ${b.status}`}>{b.status.replace("_", " ")}</span>
+              </td>
+              <td className="actions">
+                {b.status === "confirmed" && (
+                  <>
+                    <button className="link" onClick={() => run(b, "check-in")}>
+                      Check-in
+                    </button>
+                    <button className="link danger" onClick={() => run(b, "cancel")}>
+                      Cancel
+                    </button>
+                  </>
+                )}
+                {b.status === "checked_in" && (
+                  <button className="link" onClick={() => run(b, "check-out")}>
+                    Check-out
+                  </button>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {bookings.length === 0 && !loadError && <p className="muted">No bookings here.</p>}
+    </section>
+  );
+}
