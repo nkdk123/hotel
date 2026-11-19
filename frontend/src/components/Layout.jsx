@@ -3,9 +3,9 @@ import { useAuth } from "../auth";
 
 // მენიუს ელემენტები და ვის უჩანს
 const NAV = [
-  { to: "/bookings", label: "Bookings", roles: ["admin", "receptionist"] },
-  { to: "/rooms", label: "Rooms", roles: ["admin", "receptionist", "housekeeping"] },
-  { to: "/users", label: "Staff", roles: ["admin"] },
+  { to: "/staff/bookings", label: "Bookings", roles: ["admin", "receptionist"] },
+  { to: "/staff/rooms", label: "Rooms", roles: ["admin", "receptionist", "housekeeping"] },
+  { to: "/staff/users", label: "Staff", roles: ["admin"] },
 ];
 
 export default function Layout() {
@@ -15,7 +15,7 @@ export default function Layout() {
     <div className="page">
       <header className="topbar">
         <nav className="nav">
-          <strong>Hotel</strong>
+          <strong>Hotel Surami Forest</strong>
           {NAV.filter((item) => item.roles.includes(user.role)).map((item) => (
             <NavLink key={item.to} to={item.to}>
               {item.label}

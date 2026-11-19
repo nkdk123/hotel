@@ -1,11 +1,11 @@
 import { Navigate, Outlet } from "react-router-dom";
 import { useAuth } from "../auth";
 
-export default function RequireRole({ roles }) {
+export default function RequireRole({ roles, loginPath = "/staff/login" }) {
   const { user, loading, logout } = useAuth();
 
   if (loading) return <p className="center">Loading...</p>;
-  if (!user) return <Navigate to="/login" replace />;
+  if (!user) return <Navigate to={loginPath} replace />;
 
   if (!roles.includes(user.role)) {
     return (

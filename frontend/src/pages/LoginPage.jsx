@@ -15,12 +15,12 @@ export default function LoginPage() {
   useEffect(() => {
     api("/auth/setup-status/", { auth: false })
       .then((d) => {
-        if (d.needs_setup) navigate("/setup", { replace: true });
+        if (d.needs_setup) navigate("/staff/setup", { replace: true });
       })
       .catch(() => {});
   }, [navigate]);
 
-  if (user) return <Navigate to="/" replace />;
+  if (user) return <Navigate to="/staff" replace />;
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -28,7 +28,7 @@ export default function LoginPage() {
     setBusy(true);
     try {
       await login(email, password);
-      navigate("/", { replace: true });
+      navigate("/staff", { replace: true });
     } catch (err) {
       setErrors(err.status === 401 ? ["Incorrect email or password."] : errorMessages(err));
     } finally {

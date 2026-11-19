@@ -3,15 +3,17 @@ import { api, errorMessages } from "../api";
 import NewBookingForm from "../components/NewBookingForm";
 
 const TABS = [
-  { value: "confirmed", label: "Upcoming" },
-  { value: "checked_in", label: "In house" },
-  { value: "checked_out", label: "Checked out" },
-  { value: "cancelled", label: "Cancelled" },
-  { value: "", label: "All" },
+  { key: "arriving", label: "Arriving today", query: "?arriving=today" },
+  { key: "departing", label: "Leaving today", query: "?departing=today" },
+  { key: "confirmed", label: "Upcoming", query: "?status=confirmed" },
+  { key: "checked_in", label: "In house", query: "?status=checked_in" },
+  { key: "checked_out", label: "Checked out", query: "?status=checked_out" },
+  { key: "cancelled", label: "Cancelled", query: "?status=cancelled" },
+  { key: "all", label: "All", query: "" },
 ];
 
 export default function BookingsPage() {
-  const [status, setStatus] = useState("confirmed");
+  const [tab, setTab] = useState("arriving");
   const [bookings, setBookings] = useState([]);
   const [loadError, setLoadError] = useState("");
   const [actionError, setActionError] = useState("");
@@ -20,7 +22,7 @@ export default function BookingsPage() {
   // სიის ჩატვირთვა: ყოველ ჯერზე, როცა ტაბი ან reloadKey იცვლება
   useEffect(() => {
     let cancelled = false;
-    const query = status ? `?status=${status}` : "";
+    const query = TABS.find((t) => t.key === tab).query;
     api(`/bookings/${query}`)
       .then((data) => {
         if (!cancelled) {
@@ -34,7 +36,7 @@ export default function BookingsPage() {
     return () => {
       cancelled = true;
     };
-  }, [status, reloadKey]);
+  }, [tab, reloadKey]);
 
   // მოქმედება ჯავშანზე: check-in, check-out ან cancel
   const run = async (booking, action) => {
@@ -67,7 +69,7 @@ export default function BookingsPage() {
         </div>
         <div className="tabs">
           {TABS.map((t) => (
-            <button key={t.label} className={status === t.value ? "active" : ""} onClick={() => setStatus(t.value)}>
+            <button key={t.key} className={tab === t.key ? "active" : ""} onClick={() => setTab(t.key)}>
               {t.label}
             </button>
           ))}

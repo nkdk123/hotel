@@ -1,0 +1,275 @@
+.guest {
+  --green-950: #07281e;
+  --green-900: #0b3a2d;
+  --cream-50: #fffaf1;
+  --cream-100: #fbf3e4;
+  --cream-200: #f1e4cb;
+  --ink: #12261e;
+
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--cream-50);
+  color: var(--ink);
+  font-family: "Noto Sans Georgian", system-ui, sans-serif;
+}
+.guest main {
+  flex: 1;
+}
+.g-container {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ჰედერი */
+.g-header {
+  background: var(--green-900);
+  color: #fff;
+}
+.g-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 88px;
+}
+.g-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--cream-100);
+  text-decoration: none;
+}
+.g-logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.g-logo-text strong {
+  font-size: 22px;
+  font-weight: 800;
+}
+.g-logo-text small {
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  opacity: 0.8;
+}
+.g-nav {
+  display: flex;
+  gap: 28px;
+  margin-left: auto;
+  margin-right: 12px;
+}
+.g-nav a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+.g-nav a:hover,
+.g-nav a.active {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 8px;
+}
+
+/* ღილაკები */
+.g-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 24px;
+  border: 0;
+  border-radius: 14px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.g-btn:hover {
+  filter: brightness(1.07);
+}
+.g-btn-cream {
+  background: var(--cream-100);
+  color: var(--green-900);
+}
+.g-btn-dark {
+  background: var(--green-900);
+  color: #fff;
+}
+
+/* ჰერო */
+.g-hero {
+  --hero-image: url("/images/hero.jpg");
+  color: #fff;
+  padding: 120px 0 150px;
+  background: linear-gradient(180deg, rgba(7, 40, 30, 0.45) 0%, rgba(7, 40, 30, 0.78) 100%), var(--hero-image), radial-gradient(circle at 80% 20%, #1c6b52 0%, var(--green-900) 60%);
+  background-size: cover;
+  background-position: center;
+}
+.g-eyebrow {
+  margin: 0 0 18px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.g-hero h1 {
+  margin: 0 0 20px;
+  max-width: 10em;
+  font-size: clamp(40px, 7vw, 78px);
+  line-height: 1.08;
+  font-weight: 800;
+}
+.g-lead {
+  margin: 0;
+  max-width: 30em;
+  font-size: 18px;
+  opacity: 0.95;
+}
+
+/* ძებნის პანელი და ფუნქციების ზოლი */
+.g-strip {
+  background: var(--green-900);
+  padding-bottom: 28px;
+}
+.g-search {
+  position: relative;
+  top: -48px;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) auto;
+  align-items: center;
+  background: var(--cream-100);
+  border-radius: 18px;
+  padding: 12px 12px 12px 8px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25);
+}
+.g-field {
+  display: block;
+  margin: 0;
+  padding: 6px 20px;
+  border-left: 1px solid var(--cream-200);
+  font-size: inherit;
+}
+.g-field:first-child {
+  border-left: 0;
+}
+.g-field span {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--green-900);
+}
+.g-field input,
+.g-field select {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 6px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  outline: none;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+}
+.g-search-error {
+  grid-column: 1 / -1;
+  margin: 8px 20px 0;
+  font-size: 14px;
+  color: #9b2c2c;
+}
+
+.g-features {
+  list-style: none;
+  margin: -16px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  color: #fff;
+}
+.g-features li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 20px;
+  border-left: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 14px;
+  font-weight: 700;
+}
+.g-features li:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+
+/* სხვა გვერდები და ფუტერი */
+.g-page {
+  padding-top: 56px;
+  padding-bottom: 56px;
+}
+.g-page h1 {
+  margin-top: 0;
+}
+.g-muted {
+  opacity: 0.6;
+}
+.g-footer {
+  background: var(--green-950);
+  color: #cfe3da;
+  padding: 36px 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.g-footer strong {
+  color: #fff;
+}
+.g-footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 900px) {
+  .g-nav {
+    display: none;
+  }
+  .g-header-inner {
+    justify-content: space-between;
+  }
+  .g-hero {
+    padding: 72px 0 110px;
+  }
+  .g-search {
+    grid-template-columns: 1fr 1fr;
+  }
+  .g-field {
+    border-left: 0;
+    border-bottom: 1px solid var(--cream-200);
+  }
+  .g-search .g-btn {
+    grid-column: 1 / -1;
+    margin-top: 8px;
+  }
+  .g-features {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 0;
+  }
+  .g-features li {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+@media (max-width: 520px) {
+  .g-search {
+    grid-template-columns: 1fr;
+  }
+}
