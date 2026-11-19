@@ -136,3 +136,19 @@ class BookingTests(APITestCase):
         )  # 12:00-ის შემდეგ დღევანდელიც
         ends_today.refresh_from_db()
         self.assertEqual(ends_today.status, Booking.Status.CHECKED_OUT)
+
+        def test_arriving_and_departing_today_filters(self):
+            arriving = self.make_booking(self.guest1, self.today, self.day(2))
+            self.make_booking(
+                self.guest2, self.day(3), self.day(5)
+            )  # მოგვიანებით, არ უნდა ჩანდეს
+            leaving = self.make_booking(
+                self.guest2, self.day(-2), self.today, Booking.Status.CHECKED_IN
+            )
+            self.client.force_authenticate(self.reception)
+
+            response = self.client.get("/api/bookings/?arriving=today")
+            self.assertEqual([b["id"] for b in response.data], [arriving.pk])
+
+            response = self.client.get("/api/bookings/?departing=today")
+            self.assertEqual([b["id"] for b in response.data], [leaving.pk])

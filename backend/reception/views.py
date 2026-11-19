@@ -16,6 +16,7 @@ from .serializers import (
     BookingSerializer,
     GuestSerializer,
 )
+from django.utils import timezone
 
 
 def _error_response(exc):
@@ -45,6 +46,12 @@ class BookingViewSet(
         room = params.get("room")
         if room and room.isdigit():
             qs = qs.filter(room_id=int(room))
+        today = timezone.localdate()
+        if params.get("arriving") == "today":
+            qs = qs.filter(check_in_date=today, status=Booking.Status.CONFIRMED)
+        if params.get("departing") == "today":
+            # ისინიც, ვისაც გასვლის დრო უკვე გაუვიდა და ჯერ გაფორმებული არ არის
+            qs = qs.filter(check_out_date__lte=today, status=Booking.Status.CHECKED_IN)
         return qs
 
     def create(self, request, *args, **kwargs):
