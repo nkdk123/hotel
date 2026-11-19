@@ -1,6 +1,6 @@
 import hmac
 import os
-
+from rest_framework.throttling import ScopedRateThrottle
 from django.db import transaction
 from rest_framework import status
 from rest_framework.generics import ListCreateAPIView, RetrieveUpdateDestroyAPIView
@@ -15,6 +15,7 @@ from .serializers import (
     StaffCreateSerializer,
     UserSerializer,
     StaffUpdateSerializer,
+    GuestRegisterSerializer,
 )
 
 
@@ -120,3 +121,16 @@ class UserDetailView(RetrieveUpdateDestroyAPIView):
             )
         target.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class GuestRegisterView(APIView):
+    permission_classes = [AllowAny]
+    authentication_classes = []
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "register"
+
+    def post(self, request):
+        serializer = GuestRegisterSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        user = serializer.save()
+        return Response(UserSerializer(user).data, status=status.HTTP_201_CREATED)

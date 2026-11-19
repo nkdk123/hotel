@@ -7,6 +7,7 @@ from .views import (
     SetupView,
     UserListCreateView,
     UserDetailView,
+    GuestRegisterView,
 )
 
 urlpatterns = [
@@ -18,4 +19,5 @@ urlpatterns = [
     path("users/", UserListCreateView.as_view()),
     path("users/", UserListCreateView.as_view()),
     path("users/<int:pk>/", UserDetailView.as_view()),
+    path("auth/register/", GuestRegisterView.as_view()),
 ]

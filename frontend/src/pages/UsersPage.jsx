@@ -11,8 +11,8 @@ const EMPTY = {
   role: "receptionist",
 };
 
-export default function AdminPage() {
-  const { user, logout } = useAuth();
+export default function UsersPage() {
+  const { user } = useAuth();
   const [users, setUsers] = useState([]);
   const [form, setForm] = useState(EMPTY);
   const [errors, setErrors] = useState([]);
@@ -70,17 +70,7 @@ export default function AdminPage() {
   };
 
   return (
-    <div className="page">
-      <header className="topbar">
-        <strong>Hotel admin</strong>
-        <span>
-          {user.email} ({user.role}){" "}
-          <button className="link" onClick={logout}>
-            Log out
-          </button>
-        </span>
-      </header>
-
+    <>
       <section className="card">
         <h2>Add staff member</h2>
         <form onSubmit={onSubmit} className="grid">
@@ -166,6 +156,6 @@ export default function AdminPage() {
           </tbody>
         </table>
       </section>
-    </div>
+    </>
   );
 }

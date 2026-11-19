@@ -1,32 +1,30 @@
 import { Navigate, Route, Routes } from "react-router-dom";
-import { useAuth } from "./auth";
-import AdminPage from "./pages/AdminPage";
+import Layout from "./components/Layout";
+import RequireRole from "./components/RequireRole";
 import LoginPage from "./pages/LoginPage";
+import RoomsPage from "./pages/RoomsPage";
 import SetupPage from "./pages/SetupPage";
+import UsersPage from "./pages/UsersPage";
 
-function AdminRoute() {
-  const { user, loading, logout } = useAuth();
-  if (loading) return <p className="center">Loading...</p>;
-  if (!user) return <Navigate to="/login" replace />;
-  if (user.role !== "admin") {
-    return (
-      <div className="card narrow">
-        <h1>No access</h1>
-        <p className="muted">This panel is for admins only.</p>
-        <button onClick={logout}>Log out</button>
-      </div>
-    );
-  }
-  return <AdminPage />;
-}
+const STAFF = ["admin", "receptionist", "housekeeping"];
 
 export default function App() {
   return (
     <Routes>
       <Route path="/setup" element={<SetupPage />} />
       <Route path="/login" element={<LoginPage />} />
-      <Route path="/" element={<AdminRoute />} />
-      <Route path="*" element={<Navigate to="/" replace />} />
+
+      <Route element={<RequireRole roles={STAFF} />}>
+        <Route element={<Layout />}>
+          <Route path="/rooms" element={<RoomsPage />} />
+
+          <Route element={<RequireRole roles={["admin"]} />}>
+            <Route path="/users" element={<UsersPage />} />
+          </Route>
+        </Route>
+      </Route>
+
+      <Route path="*" element={<Navigate to="/rooms" replace />} />
     </Routes>
   );
 }

@@ -69,3 +69,18 @@ class StaffUpdateSerializer(serializers.ModelSerializer):
         if value == User.Role.GUEST:
             raise serializers.ValidationError("Staff cannot be changed to guest.")
         return value
+
+
+class GuestRegisterSerializer(_PasswordValidationMixin, serializers.ModelSerializer):
+    password = serializers.CharField(write_only=True, style={"input_type": "password"})
+
+    class Meta:
+        model = User
+        fields = ("email", "password", "first_name", "last_name", "phone")
+        extra_kwargs = {
+            "first_name": {"required": True, "allow_blank": False},
+            "last_name": {"required": True, "allow_blank": False},
+        }
+
+    def create(self, validated_data):
+        return User.objects.create_user(role=User.Role.GUEST, **validated_data)
