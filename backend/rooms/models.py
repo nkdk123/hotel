@@ -1,5 +1,6 @@
 from django.core.validators import MinValueValidator
 from django.db import models
+from django.db.models.functions import Length
 
 
 class Room(models.Model):
@@ -11,6 +12,8 @@ class Room(models.Model):
         SUITE = "suite", "Suite"
 
     number = models.CharField(max_length=10, unique=True)
+    floor = models.SmallIntegerField(default=1)
+    block = models.CharField(max_length=20, blank=True)
     room_type = models.CharField(max_length=20, choices=RoomType.choices)
     capacity = models.PositiveSmallIntegerField(validators=[MinValueValidator(1)])
     price_per_night = models.DecimalField(
@@ -20,7 +23,7 @@ class Room(models.Model):
     description = models.TextField(blank=True)
 
     class Meta:
-        ordering = ["number"]
+        ordering = ["block", "floor", Length("number"), "number"]
 
     def __str__(self):
         return f"Room {self.number} ({self.room_type})"

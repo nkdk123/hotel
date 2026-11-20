@@ -152,3 +152,24 @@ class BookingTests(APITestCase):
 
             response = self.client.get("/api/bookings/?departing=today")
             self.assertEqual([b["id"] for b in response.data], [leaving.pk])
+
+    def test_availability_is_public_and_excludes_booked_rooms(self):
+        Room.objects.create(
+            number="102", room_type="single", capacity=1, price_per_night="60.00"
+        )
+        self.make_booking(
+            self.guest1, self.day(1), self.day(3)
+        )  # ოთახი 101 დაკავებულია
+
+        query = f"check_in={self.day(2).isoformat()}&check_out={self.day(4).isoformat()}&guests=1"
+        response = self.client.get(f"/api/availability/?{query}")  # შესვლის გარეშე
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual([r["number"] for r in response.data], ["102"])
+
+    def test_availability_rejects_reversed_dates(self):
+        query = (
+            f"check_in={self.day(3).isoformat()}&check_out={self.day(1).isoformat()}"
+        )
+        response = self.client.get(f"/api/availability/?{query}")
+        self.assertEqual(response.status_code, 400)

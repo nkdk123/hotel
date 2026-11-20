@@ -5,7 +5,6 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from core.permissions import IsGuestOrReception, IsReceptionRole
-from rooms.serializers import RoomSerializer
 from users.models import User
 
 from . import services
@@ -17,6 +16,10 @@ from .serializers import (
     GuestSerializer,
 )
 from django.utils import timezone
+
+from rest_framework.permissions import AllowAny
+from rest_framework.throttling import ScopedRateThrottle
+from rooms.serializers import PublicRoomSerializer
 
 
 def _error_response(exc):
@@ -135,11 +138,14 @@ class GuestViewSet(
 
 
 class AvailableRoomsView(APIView):
-    permission_classes = [IsGuestOrReception]
+    permission_classes = [AllowAny]
+    authentication_classes = []
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "availability"
 
     def get(self, request):
         query = AvailabilityQuerySerializer(data=request.query_params)
         query.is_valid(raise_exception=True)
         d = query.validated_data
         rooms = services.available_rooms(d["check_in"], d["check_out"], d["guests"])
-        return Response(RoomSerializer(rooms, many=True).data)
+        return Response(PublicRoomSerializer(rooms, many=True).data)

@@ -1,7 +1,7 @@
 export const BRAND = {
   name: "Surami Forest",
   subtitle: "სასტუმრო",
-  eyebrow: "Surami",
+  eyebrow: "Surami Forest",
   heroTitle: "დასვენება სიმშვიდეში",
   heroText: "სისუფთავე, კომფორტი და მყუდრო გარემო.",
   phone: "+995 579 86 42 42",
