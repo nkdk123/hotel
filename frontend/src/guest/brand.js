@@ -1,10 +1,10 @@
 export const BRAND = {
-  name: "სასტუმროს სახელი",
+  name: "Surami Forest",
   subtitle: "სასტუმრო",
-  eyebrow: "HOTEL NAME",
+  eyebrow: "Surami",
   heroTitle: "დასვენება სიმშვიდეში",
   heroText: "სისუფთავე, კომფორტი და მყუდრო გარემო.",
-  phone: "+995 5XX XX XX XX",
-  email: "info@example.com",
-  address: "მისამართი",
+  phone: "+995 579 86 42 42",
+  email: "nk360dk@gmail.com",
+  address: "imedashvilis 15 street",
 };
