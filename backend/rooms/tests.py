@@ -63,3 +63,26 @@ class RoomPermissionTests(APITestCase):
         self.client.force_authenticate(self.guest)
         response = self.client.get("/api/rooms/")
         self.assertEqual(len(response.data), 1)
+
+
+class PublicRoomDetailTests(APITestCase):
+    def test_active_room_is_visible_without_login(self):
+        room = Room.objects.create(
+            number="A-1", room_type="double", capacity=2, price_per_night="100.00"
+        )
+        response = self.client.get(f"/api/public/rooms/{room.pk}/")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data["number"], "A-1")
+        self.assertNotIn("is_active", response.data)
+
+    def test_inactive_room_is_hidden(self):
+        room = Room.objects.create(
+            number="A-2",
+            room_type="double",
+            capacity=2,
+            price_per_night="100.00",
+            is_active=False,
+        )
+        self.assertEqual(
+            self.client.get(f"/api/public/rooms/{room.pk}/").status_code, 404
+        )

@@ -8,3 +8,8 @@ export const BRAND = {
   email: "nk360dk@gmail.com",
   address: "imedashvilis 15 street",
 };
+
+export const BLOCK_NAMES = {
+  A: "პირველი კორპუსი",
+  B: "მეორე კორპუსი",
+};

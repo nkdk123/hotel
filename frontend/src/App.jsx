@@ -10,7 +10,7 @@ import LoginPage from "./pages/LoginPage";
 import RoomsPage from "./pages/RoomsPage";
 import SetupPage from "./pages/SetupPage";
 import UsersPage from "./pages/UsersPage";
-
+import RoomPage from "./guest/RoomPage";
 const STAFF = ["admin", "receptionist", "housekeeping"];
 
 function StaffHome() {
@@ -26,6 +26,7 @@ export default function App() {
       <Route element={<GuestLayout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/search" element={<SearchPage />} />
+        <Route path="/rooms/:id" element={<RoomPage />} />
       </Route>
 
       {/* თანამშრომლების პანელი */}

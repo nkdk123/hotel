@@ -152,6 +152,8 @@ REST_FRAMEWORK = {
     "DEFAULT_THROTTLE_RATES": {
         "register": "10/hour",
         "availability": "300/hour",
+        "login_ip": "30/minute",
+        "login_account": "5/minute",
     },
 }
 

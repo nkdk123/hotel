@@ -30,7 +30,9 @@ export default function LoginPage() {
       await login(email, password);
       navigate("/staff", { replace: true });
     } catch (err) {
-      setErrors(err.status === 401 ? ["Incorrect email or password."] : errorMessages(err));
+      if (err.status === 401) setErrors(["Incorrect email or password."]);
+      else if (err.status === 429) setErrors(["Too many attempts. Please wait a minute and try again."]);
+      else setErrors(errorMessages(err));
     } finally {
       setBusy(false);
     }

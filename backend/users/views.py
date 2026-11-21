@@ -17,6 +17,9 @@ from .serializers import (
     StaffUpdateSerializer,
     GuestRegisterSerializer,
 )
+from rest_framework_simplejwt.views import TokenObtainPairView
+
+from .throttles import LoginAccountThrottle, LoginIPThrottle
 
 
 def admin_exists():
@@ -134,3 +137,7 @@ class GuestRegisterView(APIView):
         serializer.is_valid(raise_exception=True)
         user = serializer.save()
         return Response(UserSerializer(user).data, status=status.HTTP_201_CREATED)
+
+
+class LoginView(TokenObtainPairView):
+    throttle_classes = [LoginIPThrottle, LoginAccountThrottle]

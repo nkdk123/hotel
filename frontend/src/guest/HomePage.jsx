@@ -1,5 +1,6 @@
 import { BedDouble, Car, Leaf, Mountain, Trees } from "lucide-react";
 import { BRAND } from "./brand";
+import RoomResults from "./RoomResults";
 import SearchForm from "./SearchForm";
 
 const FEATURES = [
@@ -33,6 +34,12 @@ export default function HomePage() {
             ))}
           </ul>
         </div>
+      </section>
+
+      <section id="rooms" className="g-container g-page">
+        <h2 className="g-section-title">თავისუფალი ნომრები</h2>
+        <p className="g-muted">აირჩიეთ თარიღები და სტუმრების რაოდენობა ზემოთ, რომ ნახოთ ზუსტი ხელმისაწვდომობა და ფასი.</p>
+        <RoomResults search={null} />
       </section>
     </>
   );

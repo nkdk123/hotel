@@ -85,3 +85,33 @@ class GuestRegistrationTests(APITestCase):
             "/api/users/", HTTP_AUTHORIZATION=f"Bearer {login.data['access']}"
         )
         self.assertEqual(response.status_code, 403)
+
+
+class LoginThrottleTests(APITestCase):
+    def setUp(self):
+        cache.clear()
+        User.objects.create_user(
+            email="admin@hotel.ge", password=PASSWORD, role=User.Role.ADMIN
+        )
+
+    def login(self, email, password):
+        return self.client.post(
+            "/api/auth/login/", {"email": email, "password": password}, format="json"
+        )
+
+    def test_repeated_wrong_passwords_get_throttled(self):
+        for _ in range(5):
+            self.assertEqual(
+                self.login("admin@hotel.ge", "wrong-pass").status_code, 401
+            )
+        self.assertEqual(self.login("admin@hotel.ge", "wrong-pass").status_code, 429)
+
+    def test_throttle_applies_even_with_correct_password(self):
+        for _ in range(5):
+            self.login("admin@hotel.ge", "wrong-pass")
+        self.assertEqual(self.login("admin@hotel.ge", PASSWORD).status_code, 429)
+
+    def test_other_accounts_are_not_blocked(self):
+        for _ in range(5):
+            self.login("admin@hotel.ge", "wrong-pass")
+        self.assertEqual(self.login("other@hotel.ge", "wrong-pass").status_code, 401)
