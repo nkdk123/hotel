@@ -1,6 +1,8 @@
-import { BedDouble, Flame, MountainSnow, SquareParking, TreePine } from "lucide-react";
-import { Link } from "react-router-dom";
+import { useLayoutEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import SearchForm from "./SearchForm";
+import SfIcon from "./SfIcon";
+import useMediaQuery from "./useMediaQuery";
 
 const ROOM_CARDS = [
   { title: "სტანდარტული ნომერი", photo: "/assets/room-double.jpg", alt: "სასტუმროს ორადგილიანი ოთახი", meta: "2 სტუმარი", price: "ფასი შეთანხმებით" },
@@ -8,7 +10,38 @@ const ROOM_CARDS = [
   { title: "საოჯახო ნომერი", photo: "/assets/room-family.jpg", alt: "სასტუმროს საოჯახო ნომერი", meta: "ოჯახებისთვის" },
 ];
 
+const BENEFITS = [
+  { icon: "bed", lines: ["კომფორტული", "ოთახები"] },
+  { icon: "trees", lines: ["ტყის გარემო"] },
+  { icon: "flame", lines: ["მყუდრო", "გარემო"] },
+  { icon: "mountain", lines: ["აქტიური", "დასვენება"] },
+  { icon: "parking", lines: ["მოსახერხებელი", "მისვლა"] },
+];
+
 export default function HomePage() {
+  const { hash } = useLocation();
+  const isMobile = useMediaQuery("(max-width: 760px)");
+  // ტელეფონზე ძებნის ფორმა დამალულია, სანამ "დაჯავშნა ახლავე"-ს არ დააჭერენ
+  const [bookingOpen, setBookingOpen] = useState(hash === "#booking");
+
+  useLayoutEffect(() => {
+    document.body.classList.toggle("sf-booking-open", bookingOpen);
+    return () => document.body.classList.remove("sf-booking-open");
+  }, [bookingOpen]);
+
+  const openBooking = (e) => {
+    e.preventDefault();
+    setBookingOpen(true);
+    requestAnimationFrame(() => document.getElementById("booking")?.scrollIntoView({ behavior: "smooth", block: "center" }));
+  };
+
+  // კომპიუტერზე ფორმა ჰეროს ქვემოთაა, ტელეფონზე კი იკონების ბარათის შიგნით
+  const search = (
+    <div className="wrap search-wrap" id="booking">
+      <SearchForm />
+    </div>
+  );
+
   return (
     <>
       <section className="hero">
@@ -19,52 +52,34 @@ export default function HomePage() {
             ბუნების გულში
           </h1>
           <p>სიმშვიდე, სისუფთავე და კომფორტი სურამში, ტყის გარემოში.</p>
-          <Link className="outline" to="/gallery">
+          <Link className="outline sf-desktop-hero-action" to="/gallery">
             ▷ &nbsp; ფოტოების ნახვა
           </Link>
+          <a className="outline sf-mobile-hero-action" href="#booking" onClick={openBooking}>
+            <SfIcon name="calendar" /> დაჯავშნა ახლავე →
+          </a>
         </div>
       </section>
 
-      <div className="wrap search-wrap">
-        <SearchForm />
-      </div>
+      {!isMobile && search}
 
       <section className="benefits">
         <div className="wrap benefits-grid">
-          <div className="benefit">
-            <span className="symbol">
-              <BedDouble size="1em" strokeWidth={1.6} aria-hidden="true" />
-            </span> კომფორტული
-            <br />
-            ოთახები
-          </div>
-          <div className="benefit">
-            <span className="symbol">
-              <TreePine size="1em" strokeWidth={1.6} aria-hidden="true" />
-              <TreePine size="1em" strokeWidth={1.6} aria-hidden="true" style={{ marginLeft: "-0.4em" }} />
-            </span> ტყის გარემო
-          </div>
-          <div className="benefit">
-            <span className="symbol">
-              <Flame size="1em" strokeWidth={1.6} aria-hidden="true" />
-            </span> მყუდრო
-            <br />
-            გარემო
-          </div>
-          <div className="benefit">
-            <span className="symbol">
-              <MountainSnow size="1em" strokeWidth={1.6} aria-hidden="true" />
-            </span> აქტიური
-            <br />
-            დასვენება
-          </div>
-          <div className="benefit">
-            <span className="symbol">
-              <SquareParking size="1em" strokeWidth={1.6} aria-hidden="true" />
-            </span> მოსახერხებელი
-            <br />
-            მისვლა
-          </div>
+          {isMobile && search}
+          {BENEFITS.map(({ icon, lines }, i) => (
+            <div className="benefit" data-benefit={i + 1} key={icon}>
+              <span className="symbol">
+                <SfIcon name={icon} />
+              </span>{" "}
+              {lines[0]}
+              {lines[1] && (
+                <>
+                  <br />
+                  {lines[1]}
+                </>
+              )}
+            </div>
+          ))}
         </div>
       </section>
 

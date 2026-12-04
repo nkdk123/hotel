@@ -231,3 +231,92 @@ body.sf-about .page-hero h1,body.sf-gallery .page-hero h1,body.sf-contact .page-
 .forest-footer .footer-row,.footer-forest .inner{position:relative!important;z-index:1!important;}
 .simple-footer-nav,.copyright{background-color:#042b20!important;}
 }
+
+/* ტელეფონის მთავარი გვერდი: დაჯავშნის ფორმა ღილაკით იხსნება (surami.pages.dev) */
+.sf-icon{width:23px;height:23px;display:inline-block;vertical-align:middle;flex-shrink:0}
+.benefit .sf-icon{width:29px;height:29px}
+.sf-drawer-links .sf-icon{width:25px;height:25px}
+@media(max-width:760px){
+body.sf-home .benefits{background:transparent!important;color:#073d2c!important;margin-top:0!important;padding:0 11px 18px!important;position:relative!important}
+body.sf-home .benefits .wrap{width:100%!important;max-width:none!important;margin:0!important}
+body.sf-home .benefits-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:3px!important;background:#fbf4e8!important;border-radius:28px!important;padding:19px 9px 15px!important;box-shadow:0 8px 22px #00351d12}
+body.sf-home .benefit{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;gap:7px!important;min-width:0!important;padding:0 2px!important;font-size:10px!important;line-height:1.35!important;border:0!important}
+body.sf-home .benefit .sf-icon{width:27px!important;height:27px!important;color:#073d2c}
+body.sf-home .benefits-grid > .benefit:nth-of-type(5){display:none!important}
+body.sf-home .search-wrap{margin-bottom:13px!important}
+body.sf-home .rooms{padding-top:26px!important}
+}
+@media(max-width:760px){
+ body.sf-home .hero{height:510px!important;min-height:510px!important;margin:0 11px!important;border-radius:13px 13px 0 0!important;background-position:center center!important}
+ body.sf-home .hero-inner{padding:72px 19px 25px!important}
+ body.sf-home .hero h1{font-size:clamp(32px,9vw,42px)!important;max-width:310px!important}
+ body.sf-home .hero p{max-width:290px!important}
+ body.sf-home .search-wrap{display:none!important;margin:0 11px!important;width:auto!important;background:#fbf4e8!important;padding:12px!important}
+ body.sf-home.sf-booking-open .search-wrap{display:block!important}
+ body.sf-home .benefits{margin:-43px 11px 0!important;padding:0!important;z-index:5!important;background:transparent!important;position:relative!important}
+ body.sf-home.sf-booking-open .benefits{margin:0 11px!important}
+ body.sf-home .benefits .wrap{width:100%!important}
+ body.sf-home .benefits-grid{min-height:136px!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;background:#fbf4e8!important;border-radius:42px 42px 0 0!important;padding:19px 9px 15px!important;box-shadow:none!important}
+ body.sf-home .benefit{font-size:10px!important;line-height:1.4!important;gap:7px!important}
+ body.sf-home .rooms{padding-top:32px!important}
+ body.sf-home .rooms .section-heading{margin-bottom:17px!important}
+ body.sf-home .rooms h2{font-size:23px!important}
+}
+.sf-mobile-hero-action{display:none!important;align-items:center;gap:9px;width:max-content}@media(max-width:760px){.sf-desktop-hero-action{display:none!important}.sf-mobile-hero-action{display:inline-flex!important}.sf-mobile-hero-action .sf-icon{width:19px;height:19px}}
+@media(max-width:760px){
+ body.sf-home .benefits{margin:-43px 11px 0!important;padding:0!important;position:relative!important;z-index:5!important}
+ body.sf-home.sf-booking-open .benefits{margin:-43px 11px 0!important}
+ body.sf-home .benefits-grid{align-items:start!important;row-gap:12px!important;transition:none}
+ body.sf-home .benefits-grid > .search-wrap{display:none!important}
+ body.sf-home.sf-booking-open .benefits-grid > .search-wrap{
+  display:block!important;grid-column:1/-1!important;grid-row:1!important;
+  width:100%!important;min-width:0!important;margin:0!important;
+  padding:0 4px 14px!important;background:transparent!important;
+  border-radius:0!important;box-shadow:none!important
+ }
+ body.sf-home .benefits-grid > .search-wrap .search{
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  gap:9px!important;padding:0!important;background:transparent!important;
+  border-radius:0!important;box-shadow:none!important
+ }
+ body.sf-home .benefits-grid > .search-wrap .field{
+  min-width:0!important;padding:9px 8px!important;background:#fff9ee!important;
+  border:1px solid #e7d8c4!important;border-radius:10px!important
+ }
+ body.sf-home .benefits-grid > .search-wrap .field label{font-size:10px!important;line-height:1.3!important}
+ body.sf-home .benefits-grid > .search-wrap .field input,
+ body.sf-home .benefits-grid > .search-wrap .field select{min-width:0!important;font-size:11px!important}
+ body.sf-home .benefits-grid > .search-wrap .search button{
+  grid-column:1/-1!important;width:100%!important;min-width:0!important;
+  border-radius:11px!important;padding:13px 8px!important
+ }
+ body.sf-home.sf-booking-open .benefits-grid{padding-top:25px!important}
+}
+@media(max-width:760px){
+body.sf-home .benefits-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-flow:row!important;align-items:start!important}
+body.sf-home .benefits-grid>.benefit:nth-of-type(-n+4){display:flex!important;grid-column:auto!important;grid-row:auto!important;min-width:0!important;width:100%!important}
+body.sf-home .benefits-grid>.benefit:nth-of-type(5){display:none!important}
+body.sf-home .benefits-grid>.benefit:nth-of-type(4){grid-column:4!important}
+body.sf-home.sf-booking-open .benefits-grid>.search-wrap{grid-column:1/-1!important;grid-row:1!important}
+body.sf-home .benefits-grid>.benefit .sf-icon{width:24px!important;height:24px!important}
+body.sf-home .benefits-grid>.benefit{font-size:9px!important;gap:5px!important;overflow-wrap:anywhere!important}
+}
+@media (max-width:760px){
+body.sf-home .benefits-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;}
+body.sf-home .benefits-grid > .benefit:nth-of-type(1){grid-column:1!important;grid-row:2!important;display:flex!important;}
+body.sf-home .benefits-grid > .benefit:nth-of-type(2){grid-column:2!important;grid-row:2!important;display:flex!important;}
+body.sf-home .benefits-grid > .benefit:nth-of-type(3){grid-column:3!important;grid-row:2!important;display:flex!important;}
+body.sf-home .benefits-grid > .benefit:nth-of-type(4){grid-column:4!important;grid-row:2!important;display:flex!important;}
+body.sf-home .benefits-grid > .benefit:nth-of-type(5){display:none!important;}
+body.sf-home .benefits-grid > .search-wrap{grid-column:1/-1!important;grid-row:1!important;}
+}
+@media(max-width:760px){
+ body.sf-home .benefits-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-flow:row!important;gap:3px!important}
+ body.sf-home .benefits-grid>.benefit[data-benefit]{display:flex!important;grid-row:2!important;min-width:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+ body.sf-home .benefits-grid>.benefit[data-benefit="1"]{grid-column:1!important}
+ body.sf-home .benefits-grid>.benefit[data-benefit="2"]{grid-column:2!important}
+ body.sf-home .benefits-grid>.benefit[data-benefit="3"]{grid-column:3!important}
+ body.sf-home .benefits-grid>.benefit[data-benefit="4"]{grid-column:4!important}
+ body.sf-home .benefits-grid>.benefit[data-benefit="5"]{display:none!important}
+ body.sf-home .benefits-grid>.search-wrap{grid-column:1/-1!important;grid-row:1!important}
+}

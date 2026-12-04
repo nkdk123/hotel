@@ -42,10 +42,10 @@ export default function GuestLayout() {
   const close = () => setOpenedAt(null);
 
   useLayoutEffect(() => {
-    document.body.className = `sf-${page}${menuOpen ? " sf-menu-open" : ""}`;
-    return () => {
-      document.body.className = "";
-    };
+    // classList: გვერდის საკუთარი კლასები (მაგ. sf-booking-open) არ უნდა წაიშალოს
+    const classes = [`sf-${page}`, ...(menuOpen ? ["sf-menu-open"] : [])];
+    document.body.classList.add(...classes);
+    return () => document.body.classList.remove(...classes);
   }, [page, menuOpen]);
 
   useEffect(() => {
