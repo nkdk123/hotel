@@ -1,0 +1,233 @@
+:root{--forest:#073d2c;--deep:#042b20;--cream:#f7ecdb;--paper:#fbf4e8;--ink:#102c23;--muted:#6b746c;--gold:#d4b47c;--radius:18px}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'Noto Sans Georgian',system-ui,sans-serif;background:var(--paper);color:var(--ink)}button,input,select{font:inherit}a{text-decoration:none;color:inherit}button{cursor:pointer}img{display:block;max-width:100%}.wrap{width:min(1160px,calc(100% - 48px));margin:auto}.topbar{background:var(--deep);color:var(--cream);position:relative;z-index:10}.nav{display:flex;align-items:center;justify-content:space-between;min-height:84px;gap:25px}.brand img{width:245px;height:75px;object-fit:contain;object-position:left center}.navlinks{display:flex;align-items:center;gap:28px;font-size:13px;font-weight:600}.navlinks a{white-space:nowrap}.navlinks a:hover{color:#e3c89b}.actions{display:flex;align-items:center;gap:14px}.lang{font-size:12px;border:1px solid #cbb998;border-radius:25px;padding:7px 9px}.book-btn,.cream-btn{border:0;border-radius:14px;background:var(--cream);color:var(--deep);padding:13px 20px;font-weight:800;white-space:nowrap}.book-btn:hover,.cream-btn:hover{background:#e7d6b9}.menu-btn{display:none;background:none;color:white;border:1px solid #758e7b;border-radius:10px;padding:9px 13px}.hero{position:relative;min-height:560px;background:linear-gradient(90deg,rgba(0,20,13,.78),rgba(0,20,13,.33) 49%,rgba(0,0,0,.07)),url('/assets/hotel-evening.webp') center 46%/cover no-repeat;color:var(--cream)}.hero-inner{padding-top:85px;padding-bottom:135px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.22em}.hero h1{font-size:clamp(40px,5.2vw,70px);line-height:1.17;margin:20px 0 20px;max-width:670px;letter-spacing:-.04em}.hero p{max-width:490px;font-size:17px;line-height:1.8;margin:0 0 24px}.outline{border:1px solid #f7ecdb;border-radius:30px;background:rgba(1,30,18,.35);color:#fff;padding:12px 25px}.outline:hover{background:#f7ecdb;color:#073d2c}.search-wrap{position:relative;margin-top:-62px;z-index:3}.search{background:var(--cream);box-shadow:0 12px 30px #001a0d26;border-radius:22px;padding:17px;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:0;align-items:center}.field{padding:4px 18px;border-right:1px solid #d4c3a9;display:flex;flex-direction:column;gap:5px}.field label{font-size:12px;font-weight:800}.field input,.field select{background:transparent;border:0;color:#35473b;outline:none;width:100%;font-size:13px;min-height:27px}.search button{border:0;border-radius:15px;background:var(--deep);color:white;padding:18px 24px;font-weight:800;white-space:nowrap}.search button:hover{background:#15583d}.benefits{background:var(--deep);color:var(--cream);margin-top:-57px;padding:94px 0 34px}.benefits-grid{display:grid;grid-template-columns:repeat(5,1fr)}.benefit{display:flex;align-items:center;gap:12px;padding:0 14px;border-right:1px solid #91a39366;font-size:12px;font-weight:600;min-height:48px}.benefit:first-child{padding-left:0}.benefit:last-child{border:0}.benefit .symbol{font-size:29px;line-height:1}.section{padding:74px 0 0}.intro{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}.mini-title{font-size:12px;font-weight:800;letter-spacing:.22em}.intro h2,.rooms h2{font-size:clamp(28px,3vw,40px);letter-spacing:-.04em;line-height:1.35;margin:15px 0}.intro p{line-height:1.85;font-size:15px;max-width:520px}.intro-photo{width:100%;height:300px;object-fit:cover;border-radius:20px}.intro-actions{display:flex;gap:12px;margin-top:25px}.solid{display:inline-block;background:var(--deep);color:white;border-radius:12px;padding:13px 23px;font-weight:700;font-size:13px}.secondary{border:1px solid var(--deep);border-radius:12px;padding:12px 22px;font-size:13px;font-weight:700}.rooms{padding:64px 0 75px}.section-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}.section-heading h2{margin:0}.all-rooms{font-weight:700;font-size:13px}.room-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.room{border-radius:18px;background:#fff7ea;box-shadow:0 6px 18px #55442c14;overflow:hidden}.room img{width:100%;height:220px;object-fit:cover}.room-content{padding:15px 18px 18px}.room h3{font-size:17px;margin:0 0 10px}.room-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}.room-meta{color:#44564b;font-size:12px}.price{font-weight:800;font-size:15px;white-space:nowrap}.price small{font-size:11px;font-weight:500}.round-link{width:32px;height:32px;border:1px solid var(--deep);border-radius:50%;display:grid;place-items:center;font-size:20px}.forest-footer{min-height:clamp(290px,32vw,470px);background:#f7ecdb url('/assets/forest-footer.webp') center center/100% 100% no-repeat;color:white;display:flex;align-items:center;justify-content:center;text-align:center;padding:110px 20px 24px}.footer-row{display:flex;align-items:center;justify-content:center;gap:30px;flex-wrap:wrap}.footer-row p{font-size:18px;margin:0}.copyright{background:var(--deep);color:#b7c7b9;text-align:center;padding:16px;font-size:11px}.notice{display:none;position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#fff7e9;color:var(--deep);padding:17px 23px;border-radius:14px;box-shadow:0 10px 45px #0004;z-index:99;width:min(520px,calc(100% - 30px));font-size:13px}.notice.show{display:block}.close{float:right;background:none;border:0;font-size:18px;margin-left:12px}
+@media(max-width:1000px){.navlinks{gap:13px}.brand img{width:190px}.benefit{gap:7px;font-size:11px}.benefit .symbol{font-size:23px}.intro{gap:28px}}@media(max-width:760px){.wrap{width:min(100% - 30px,520px)}.nav{min-height:72px}.brand img{width:180px;height:62px}.navlinks{display:none;position:absolute;top:72px;left:0;right:0;background:var(--deep);padding:20px 24px;flex-direction:column;align-items:flex-start;gap:20px}.navlinks.open{display:flex}.menu-btn{display:block}.actions .book-btn,.lang{display:none}.hero{min-height:570px;background-position:57% center}.hero-inner{padding-top:83px;padding-bottom:115px}.hero h1{font-size:43px}.hero p{font-size:14px}.search-wrap{margin-top:-66px}.search{grid-template-columns:1fr 1fr;padding:12px;gap:10px}.field{padding:8px 10px;border:1px solid #e4d5c0;border-radius:10px}.search button{grid-column:1/-1;padding:14px}.benefits{margin-top:-90px;padding:124px 0 25px}.benefits-grid{grid-template-columns:repeat(2,1fr);gap:20px 6px}.benefit{border:0;padding:0;font-size:11px}.benefit:last-child{grid-column:1/-1}.section{padding-top:45px}.intro{grid-template-columns:1fr}.intro-photo{height:260px;order:-1}.intro h2{font-size:30px}.rooms{padding:45px 0 55px}.room-grid{grid-template-columns:1fr}.room img{height:260px}.section-heading h2{font-size:27px}.all-rooms{font-size:11px}.forest-footer{min-height:330px;background-size:auto 100%;background-position:center center;padding:115px 20px 25px}.footer-row p{font-size:16px}}@media(max-width:390px){.hero h1{font-size:36px}.field label{font-size:10px}.field input,.field select{font-size:11px}.intro-actions{flex-wrap:wrap}}
+/* Final header logo crop */ .brand img{width:260px;height:auto;max-height:74px;object-fit:contain} .nav{min-height:90px} @media(max-width:760px){.brand img{width:170px;max-height:56px}.nav{min-height:72px}}
+/* Keep the forest artwork full-width without squashing it */ .forest-footer{min-height:290px;background-size:cover;background-position:center center} @media(max-width:760px){.forest-footer{min-height:270px;background-position:center center}}
+
+.page-hero{background:linear-gradient(90deg,rgba(3,37,26,.82),rgba(3,37,26,.3)),url('/assets/hotel-evening.webp') center/cover;min-height:315px;color:var(--cream);display:flex;align-items:center}.page-hero .wrap{padding:62px 0}.page-hero h1{font-size:clamp(34px,5vw,57px);margin:12px 0}.page-hero p{max-width:620px;line-height:1.9}.inner-section{padding:75px 0}.inner-section h2{font-size:clamp(25px,3vw,38px);margin:0 0 20px}.lead{font-size:16px;line-height:2;color:#42584b}.two-col{display:grid;grid-template-columns:1.1fr 1fr;gap:55px;align-items:center}.two-col img{width:100%;height:410px;object-fit:cover;border-radius:22px}.chips{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}.chip{padding:11px 15px;background:#e9e4d6;border-radius:25px;font-size:12px;font-weight:700}.page-cta{background:#e9e7d9;padding:55px 0;text-align:center}.page-cta h2{font-size:30px;margin:0 0 14px}.page-cta p{margin:0 auto 22px;max-width:620px;line-height:1.8}.photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.photo-card{border:0;background:white;padding:0;border-radius:17px;overflow:hidden;cursor:pointer;text-align:left;box-shadow:0 7px 22px #001a0d12}.photo-card img{width:100%;height:250px;object-fit:cover;transition:transform .25s}.photo-card:hover img{transform:scale(1.035)}.photo-card span{display:block;padding:13px 17px;font-weight:700;font-size:13px}.gallery-filter{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 24px}.gallery-filter button{border:1px solid #c8d3c7;background:transparent;padding:11px 18px;border-radius:30px;color:var(--deep);font-weight:700}.gallery-filter button.active{background:var(--deep);color:white}.photo-card[hidden]{display:none}.viewer{display:none;position:fixed;inset:0;background:#00120deb;z-index:100;align-items:center;justify-content:center;padding:70px 55px}.viewer.open{display:flex}.viewer img{max-width:100%;max-height:calc(100vh - 125px);object-fit:contain}.viewer button{position:absolute;background:#f7ecdb;border:0;border-radius:50%;width:44px;height:44px;font-size:25px;color:#073d2c}.viewer .x{right:18px;top:18px}.viewer .prev{left:10px;top:50%}.viewer .next{right:10px;top:50%}.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:45px}.contact-info{background:#e8e7d9;border-radius:20px;padding:32px}.contact-info h2{margin-top:0}.contact-info p{line-height:1.9}.contact-form{background:white;border:1px solid #e2dfd5;padding:30px;border-radius:20px}.contact-form label{display:block;font-size:12px;font-weight:800;margin:14px 0 7px}.contact-form input,.contact-form textarea{width:100%;padding:13px;border:1px solid #ccd5cb;border-radius:10px;background:#fffcf7;font:inherit}.contact-form textarea{min-height:130px;resize:vertical}.contact-form button{margin-top:17px;border:0;border-radius:12px;background:var(--deep);color:white;padding:15px 25px;font-weight:800}.smallnote{font-size:12px;color:#637365;line-height:1.8}.contact-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.contact-links a{border:1px solid #8da698;padding:11px 17px;border-radius:12px;font-weight:700;font-size:13px}.simple-footer-nav{background:var(--deep);color:#f7ecdb;padding:22px 0;border-bottom:1px solid #446556}.simple-footer-nav .wrap{display:flex;gap:25px;flex-wrap:wrap;justify-content:center;font-size:13px}.simple-footer-nav a:hover{text-decoration:underline}
+@media(max-width:760px){.two-col,.contact-grid{grid-template-columns:1fr}.two-col img{height:275px;order:-1}.inner-section{padding:45px 0}.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.photo-card img{height:155px}.photo-card span{font-size:11px;padding:11px}.page-hero{min-height:280px}.viewer{padding:70px 10px}.viewer .prev,.viewer .next{top:auto;bottom:15px}.contact-form,.contact-info{padding:20px}}
+
+/* Compact responsive booking form: four fields and one action in a single desktop row */
+.search{grid-template-columns:minmax(0,1.18fr) minmax(0,1.18fr) minmax(0,.95fr) minmax(0,.95fr) auto;align-items:center;gap:0;padding:14px 15px}
+.search .field{min-width:0;padding:4px 12px}
+.search .field select,.search .field input{min-width:0;max-width:100%}
+.search button{grid-column:auto;padding:16px 18px;align-self:center}
+@media(min-width:761px) and (max-width:1120px){
+ .search{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:12px}
+ .search .field:nth-child(4){border-right:0}
+ .search button{grid-column:1/-1;padding:14px 18px}
+}
+@media(max-width:760px){
+ .search{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px}
+ .search .field{padding:8px 10px;border:1px solid #e4d5c0}
+ .search button{grid-column:1/-1;padding:14px}
+}
+@media(max-width:390px){.search .field{padding:8px 7px}.search .field label{font-size:10px}}
+/* Surami Forest: mobile-only enhancements; desktop design unchanged. */
+@media (max-width:760px) {
+ html,body{max-width:100%;overflow-x:clip}
+ .topbar,.header{z-index:50}
+ .navlinks.open{box-shadow:0 16px 28px #00170d40;max-height:calc(100dvh - 72px);overflow-y:auto}
+ .navlinks.open a{display:block;width:100%;padding:9px 0;min-height:40px}
+ .brand img{object-fit:contain;object-position:left center}
+ .hero{min-height:535px;background-position:55% center}
+ .hero-inner{padding-top:68px}
+ .hero h1{font-size:clamp(34px,10vw,46px);line-height:1.2;overflow-wrap:break-word}
+ .search-wrap{margin-top:-45px}
+ .search{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;gap:9px;border-radius:19px}
+ .search .field{min-width:0;padding:9px 8px;border:1px solid #e4d5c0;border-radius:10px}
+ .search .field input,.search .field select{width:100%;min-width:0;font-size:12px}
+ .search button{grid-column:1/-1;min-width:0;white-space:normal;min-height:47px}
+ .benefits{margin-top:-55px;padding-top:88px}
+ .intro-actions{flex-wrap:wrap}
+ .room-grid{grid-template-columns:1fr}
+ .room img{height:clamp(200px,65vw,290px)}
+ .section-heading{gap:10px}
+ .section-heading h2{min-width:0}
+ .forest-footer{min-height:340px;background-size:auto 100%;background-position:center bottom;padding:130px 16px 25px}
+ .footer-row{gap:14px}
+ .footer-row p{font-size:15px;line-height:1.6}
+ .footer-row .cream-btn{white-space:normal}
+ .simple-footer-nav .wrap{gap:14px}
+ .page-hero .wrap{padding:50px 0}
+ .page-hero h1{font-size:clamp(29px,9vw,43px)}
+ .contact-grid,.two-col{grid-template-columns:1fr}
+ .gallery{max-width:100%;min-width:0}
+ .content{min-width:0}
+ .booking{width:100%;max-width:100%}
+ .photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .photo-card img{height:clamp(135px,40vw,190px)}
+ .viewer{padding:60px 10px}
+}
+@media (max-width:380px){
+ .search{gap:7px;padding:9px}
+ .search .field{padding:8px 6px}
+ .search .field label{font-size:10px}
+ .search .field input,.search .field select{font-size:11px}
+ .brand img{max-width:165px}
+ .footer-row p{font-size:14px}
+}
+@media(min-width:761px){.sf-mobile-drawer,.sf-mobile-room-head,.sf-mobile-home-hero,.sf-mobile-amenities{display:none!important}}
+@media(max-width:760px){
+html,body{overflow-x:hidden}body{background:#fff8eb;color:#073d2c}
+.topbar{background:#fff8eb!important;color:#063826!important;border-bottom:0!important}
+.topbar .nav{height:76px!important;min-height:76px!important;max-width:520px;margin:auto;padding:0 12px}
+.topbar .brand img{width:218px!important;max-height:66px!important;height:auto!important}
+.topbar .navlinks,.topbar .navlinks.open,.topbar .actions .book-btn,.topbar .btn,.topbar .lang{display:none!important}
+.topbar .menu-btn,.topbar .menu{display:block!important;border:0!important;color:#073d2c!important;background:transparent!important;font-size:0!important;padding:8px!important;min-width:43px;min-height:43px}
+.topbar .menu-btn:after,.topbar .menu:after{content:'☰';font-size:27px;font-weight:400}
+.sf-mobile-drawer{display:none;position:fixed;inset:0;z-index:9999;background:radial-gradient(ellipse at 55% 80%,#176b4b 0%,#003a29 52%,#002b20 100%);color:#fff8eb;padding:27px max(24px,calc((100vw - 480px)/2));overflow-y:auto}
+.sf-mobile-drawer.open{display:flex;flex-direction:column}
+.sf-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.sf-drawer-head img{width:230px;max-width:72%;height:75px;object-fit:contain;object-position:left}
+.sf-drawer-close{background:transparent;border:0;color:#fff;font-size:38px;cursor:pointer}
+.sf-drawer-links{display:flex;flex-direction:column;gap:5px;margin-top:30px}
+.sf-drawer-links a{display:flex;align-items:center;gap:24px;border-radius:15px;padding:14px 17px;font-size:19px;font-weight:600;color:#fff8eb}
+.sf-drawer-links a:nth-child(2){background:#ffffff25}
+.sf-drawer-links a span{font-size:26px;min-width:30px}
+.sf-drawer-bottom{margin-top:auto;padding-top:35px;display:grid;gap:20px;font-size:15px}
+.sf-drawer-bottom:before{content:'';border-top:1px solid #ffffff55}
+.sf-drawer-bottom>a{background:#fff4e1;color:#063a2b;text-align:center;padding:17px 10px;border-radius:35px;font-weight:800;margin:12px 0 170px}
+.sf-mobile-drawer{background-image:url('/assets/mobile-forest-original.webp');background-position:center bottom;background-size:100% auto;background-repeat:no-repeat;background-color:#003a2a}
+.sf-mobile-drawer:before{content:'';position:absolute;inset:0 0 25%;background:linear-gradient(#003a2a 2%,#003a2aeb 50%,transparent);z-index:-1}
+body.sf-menu-open{overflow:hidden}
+body.sf-menu-open .sf-mobile-drawer{display:flex}
+body.sf-menu-open .sf-mobile-drawer{isolation:isolate}
+body.sf-menu-open .sf-mobile-drawer .sf-drawer-head img{filter:brightness(0) invert(1)}
+/* Homepage: purpose-built mobile composition */
+body.sf-home .hero{min-height:405px!important;height:405px!important;border-radius:15px 15px 0 0;margin:0 13px;background:linear-gradient(0deg,#002718b8,transparent 65%),url('/assets/hotel-evening.webp') center/cover!important}
+body.sf-home .hero-inner{padding:82px 20px 30px!important}
+body.sf-home .hero .eyebrow{display:none}
+body.sf-home .hero h1{font-size:36px!important;line-height:1.14!important;max-width:350px!important;margin:0 0 18px!important}
+body.sf-home .hero h1 br{display:none}
+body.sf-home .hero p{font-size:15px!important;line-height:1.65!important;max-width:285px}
+body.sf-home .hero .outline{display:inline-flex;background:#075135e8;color:#fff;border:2px solid #fff;border-radius:40px;font-weight:700;padding:13px 21px}
+body.sf-home .search-wrap{margin:0 13px!important;width:auto!important}
+body.sf-home .search{border-radius:0 0 17px 17px!important;box-shadow:none!important;padding:14px!important;background:#fff5e5!important}
+body.sf-home .benefits{margin:0 13px!important;padding:15px 0!important;background:#fff5e5!important;color:#073d2c!important}
+body.sf-home .benefits-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important}
+body.sf-home .benefit{display:flex!important;flex-direction:column;justify-content:center;text-align:center;gap:7px!important;font-size:10px!important;line-height:1.35!important;padding:4px!important}
+body.sf-home .benefit .symbol{font-size:26px!important}
+body.sf-home .benefit:last-child{display:none!important}
+body.sf-home .section#about{display:none}
+body.sf-home .rooms{padding:28px 0 50px!important}
+body.sf-home .rooms .wrap{width:calc(100% - 36px)!important}
+body.sf-home .section-heading{margin-bottom:18px}
+body.sf-home .section-heading h2{font-size:24px!important}
+body.sf-home .room-grid{grid-template-columns:1fr!important;gap:16px!important}
+body.sf-home .room{background:#fff5e5;border-radius:16px!important}
+body.sf-home .room img{height:190px!important}
+body.sf-home .room-content{padding:13px!important}
+body.sf-home .room h3{font-size:17px!important}
+body.sf-home .forest-footer{background-size:cover!important}
+body.sf-home .search{grid-template-columns:1fr 1fr!important}
+body.sf-home .search .field{min-width:0}
+body.sf-home .search button{grid-column:1/-1}
+/* Room: mobile mockup's gallery-first structure */
+body.sf-room .crumb{font-size:12px!important;margin:15px auto!important;padding:0 8px}
+body.sf-room .heading{display:none!important}
+body.sf-room .gallery{display:flex!important;gap:8px!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;max-width:100%!important;padding-bottom:10px!important;border-radius:15px}
+body.sf-room .gallery button{flex:0 0 100%!important;display:block!important;min-width:100%!important;height:245px!important;scroll-snap-align:center!important;border-radius:15px!important;overflow:hidden}
+body.sf-room .gallery button img{width:100%!important;height:100%!important;object-fit:cover!important}
+body.sf-room .gallery .more{display:none}
+body.sf-room .sf-mobile-room-head{display:block;margin:13px 0 12px}
+body.sf-room .sf-mobile-room-head h1{font-size:23px;margin:5px 0 11px}
+body.sf-room .sf-mobile-room-head p{font-size:13px;margin:0 0 12px}
+body.sf-room .sf-mobile-room-head .sf-room-meta{display:flex;gap:14px;flex-wrap:wrap;font-size:12px}
+body.sf-room .content{display:flex!important;flex-direction:column!important;gap:20px!important}
+body.sf-room .content>section{order:0}
+body.sf-room .content .desc{font-size:13px!important;line-height:1.65!important}
+body.sf-room .content h2{font-size:19px!important}
+body.sf-room .features{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+body.sf-room .feature{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;font-size:11px!important}
+body.sf-room .booking{order:1!important;width:100%!important;max-width:100%!important}
+body.sf-room .footer-forest{background-size:cover!important}
+body.sf-room .wrap{width:calc(100% - 30px)!important}
+body.sf-room .gallery{margin:0!important}
+body.sf-room .sf-mobile-room-head .sf-price{font-size:21px;font-weight:800;margin-top:12px}
+/* Secondary pages keep mobile visual language */
+body.sf-about .page-hero,body.sf-gallery .page-hero,body.sf-contact .page-hero{border-radius:16px;margin:0 12px;min-height:255px!important}
+body.sf-about .page-hero h1,body.sf-gallery .page-hero h1,body.sf-contact .page-hero h1{font-size:34px!important}
+body.sf-about .two-col img{border-radius:17px}
+body.sf-gallery .photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+body.sf-contact .contact-info,body.sf-contact .contact-form{border-radius:17px}
+}
+@media(max-width:760px){
+/* Keep original cream logo on desktop; use forest-green artwork on cream mobile header */
+.topbar .brand img{content:url('/assets/logo-dark-green.png')!important;width:min(245px,72vw)!important;max-width:none!important;max-height:75px!important;height:auto!important;object-fit:contain!important;filter:none!important}
+.topbar .nav{height:82px!important;min-height:82px!important;padding:0 8px!important}
+.topbar .brand{display:flex;align-items:center;min-width:0}
+.topbar .menu-btn{flex-shrink:0}
+/* Better breathing room and legible heading on home */
+body.sf-home .hero{height:425px!important;min-height:425px!important;margin:0 11px!important;overflow:hidden}
+body.sf-home .hero-inner{padding:64px 19px 20px!important}
+body.sf-home .hero h1{font-size:clamp(29px,8.5vw,39px)!important;line-height:1.2!important;letter-spacing:-.02em!important;text-wrap:balance}
+body.sf-home .hero p{font-size:14px!important;max-width:310px!important;line-height:1.6!important}
+body.sf-home .search-wrap{margin:0 11px!important}
+body.sf-home .benefits{margin:0 11px!important;padding:22px 7px!important}
+body.sf-home .rooms{padding-top:25px!important}
+body.sf-home .room-grid{gap:18px!important}
+body.sf-home .room{box-shadow:0 4px 15px #112d2112!important}
+/* Forest footer: eliminate the large blank upper half and keep words legible */
+.forest-footer{min-height:195px!important;height:195px!important;padding:72px 15px 12px!important;background-position:center bottom!important;background-size:100% 100%!important;display:flex!important;align-items:flex-end!important;overflow:hidden}
+.forest-footer .footer-row{display:flex!important;flex-direction:column!important;gap:10px!important;align-items:center!important;justify-content:end!important;width:100%!important;padding:0 4px 4px!important}
+.forest-footer .footer-row p{color:#fffdf4!important;font-size:12px!important;font-weight:700!important;line-height:1.45!important;text-align:center!important;text-shadow:0 2px 5px #00281d,0 1px 2px #00281d!important}
+.forest-footer .cream-btn{font-size:12px!important;border-radius:12px!important;padding:12px 19px!important;box-shadow:0 4px 10px #00281d38}
+/* Room information: avoid arbitrary/placeholder price and cramped text */
+body.sf-room .sf-mobile-room-head{padding:3px 0 12px!important}
+body.sf-room .sf-mobile-room-head h1{font-size:24px!important;line-height:1.3!important;margin-bottom:13px!important}
+body.sf-room .sf-mobile-room-head .sf-price{display:none!important}
+body.sf-room .content{gap:25px!important}
+body.sf-room .content h2{line-height:1.4!important}
+body.sf-room .gallery{margin-bottom:8px!important}
+body.sf-room .gallery button{height:255px!important}
+body.sf-room .booking{margin-bottom:12px!important}
+body.sf-room .footer-forest{background-position:center bottom!important}
+/* Secondary pages consistent rhythm */
+body.sf-about .page-hero,body.sf-gallery .page-hero,body.sf-contact .page-hero{margin:0 11px!important}
+body.sf-about .page-hero h1,body.sf-gallery .page-hero h1,body.sf-contact .page-hero h1{font-size:clamp(28px,8vw,36px)!important}
+}
+/* A continuous forest-green footer on every page, including room.html */
+.forest-footer,.footer-forest{background-color:#042b20!important;margin-bottom:0!important;border-bottom:0!important}
+.simple-footer-nav{margin-top:0!important;border-top:0!important;background:#042b20!important}
+.copyright{margin-top:0!important;background:#042b20!important}
+@media(max-width:760px){
+ .forest-footer,.footer-forest{
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-height:205px!important;height:205px!important;
+  margin:0!important;padding:52px 15px 12px!important;
+  border:0!important;border-radius:0!important;
+  background:#042b20 url('/assets/forest-footer.webp') center bottom/100% 100% no-repeat!important;
+  display:flex!important;align-items:flex-end!important;justify-content:center!important;
+  color:#fffdf4!important;overflow:hidden!important;
+ }
+ .forest-footer .footer-row,.footer-forest .inner{
+  width:100%!important;max-width:100%!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:flex-end!important;
+  gap:10px!important;padding:0!important;margin:0!important;
+  text-align:center!important;
+ }
+ .forest-footer .footer-row p,.footer-forest .inner p{
+  color:#fffdf4!important;font-size:12px!important;font-weight:750!important;
+  line-height:1.5!important;text-align:center!important;
+  text-shadow:0 2px 6px #00281d,0 1px 3px #00281d!important;
+  max-width:310px!important;margin:0!important;
+ }
+ .forest-footer .cream-btn,.footer-forest .inner .btn{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  background:#f7ecdb!important;color:#042b20!important;
+  border-radius:12px!important;padding:12px 19px!important;
+  font-size:12px!important;font-weight:800!important;
+  white-space:nowrap!important;box-shadow:0 4px 12px #00281d45!important;
+  margin:0!important;
+ }
+ .simple-footer-nav{padding:17px 8px!important;margin:0!important;background:#042b20!important;border:0!important;border-bottom:1px solid #285341!important}
+ .simple-footer-nav .wrap{justify-content:center!important;gap:10px 14px!important}
+ .copyright{margin:0!important;padding:14px 8px!important}
+}
+@media(max-width:760px){
+.forest-footer,.footer-forest{background-image:url('/assets/forest-footer-mobile.webp')!important;background-color:#042b20!important;background-size:100% 100%!important;background-position:center bottom!important;}
+.forest-footer .footer-row,.footer-forest .inner{position:relative!important;z-index:1!important;}
+.simple-footer-nav,.copyright{background-color:#042b20!important;}
+}

@@ -1,14 +1,15 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { addDays, shiftISO } from "./dates";
+import GuestOptions from "./GuestOptions";
 
-// initial-ის მნიშვნელობები ტექსტია (URL-იდან); ცარიელი სტრიქონი = არაფერი არჩეულა
-export default function SearchForm({ initial = {}, flat = false }) {
+// initial-ის მნიშვნელობები ტექსტია (URL-იდან)
+export default function SearchForm({ initial = {} }) {
   const navigate = useNavigate();
   const [checkIn, setCheckIn] = useState(initial.checkIn || "");
   const [checkOut, setCheckOut] = useState(initial.checkOut || "");
-  const [adults, setAdults] = useState(initial.adults || "");
-  const [children, setChildren] = useState(initial.children || "");
+  const [adults, setAdults] = useState(initial.adults || "2");
+  const [children, setChildren] = useState(initial.children || "0");
   const [error, setError] = useState("");
 
   const onCheckIn = (value) => {
@@ -24,49 +25,33 @@ export default function SearchForm({ initial = {}, flat = false }) {
       return;
     }
     setError("");
-    const params = new URLSearchParams({
-      check_in: checkIn,
-      check_out: checkOut,
-      adults,
-      children: children || "0", // თუ ბავშვები არ აირჩია, 0-ად ჩაითვლება
-    });
-    navigate(`/search?${params}`);
+    navigate(`/search?${new URLSearchParams({ check_in: checkIn, check_out: checkOut, adults, children })}`);
   };
 
   return (
-    <form id="search-bar" className={`g-search ${flat ? "flat" : ""}`} onSubmit={onSubmit}>
-      <label className="g-field">
-        <span>ჩასვლის თარიღი</span>
-        <input type="date" value={checkIn} min={addDays(0)} onChange={(e) => onCheckIn(e.target.value)} required />
-      </label>
-      <label className="g-field">
-        <span>გასვლის თარიღი</span>
-        <input type="date" value={checkOut} min={checkIn ? shiftISO(checkIn, 1) : addDays(1)} onChange={(e) => setCheckOut(e.target.value)} required />
-      </label>
-      <label className="g-field">
-        <span>ზრდასრულები</span>
-        <select value={adults} onChange={(e) => setAdults(e.target.value)} required>
-          <option value="">აირჩიეთ</option>
-          {[1, 2, 3, 4, 5, 6].map((n) => (
-            <option key={n} value={n}>
-              {n} ზრდასრული
-            </option>
-          ))}
+    <form className="search" onSubmit={onSubmit}>
+      <div className="field">
+        <label htmlFor="checkin">▦ &nbsp; ჩასვლის თარიღი</label>
+        <input id="checkin" type="date" value={checkIn} min={addDays(0)} onChange={(e) => onCheckIn(e.target.value)} required />
+      </div>
+      <div className="field">
+        <label htmlFor="checkout">▦ &nbsp; გასვლის თარიღი</label>
+        <input id="checkout" type="date" value={checkOut} min={checkIn ? shiftISO(checkIn, 1) : addDays(1)} onChange={(e) => setCheckOut(e.target.value)} required />
+      </div>
+      <div className="field">
+        <label htmlFor="adults">ზრდასრულები</label>
+        <select id="adults" value={adults} onChange={(e) => setAdults(e.target.value)}>
+          <GuestOptions />
         </select>
-      </label>
-      <label className="g-field">
-        <span>ბავშვები</span>
-        <select value={children} onChange={(e) => setChildren(e.target.value)}>
-          <option value="">აირჩიეთ</option>
-          {[0, 1, 2, 3, 4].map((n) => (
-            <option key={n} value={n}>
-              {n === 0 ? "ბავშვების გარეშე" : `${n} ბავშვი`}
-            </option>
-          ))}
+      </div>
+      <div className="field">
+        <label htmlFor="children">ბავშვები</label>
+        <select id="children" value={children} onChange={(e) => setChildren(e.target.value)}>
+          <GuestOptions children_ />
         </select>
-      </label>
-      <button className="g-btn g-btn-dark">ოთახების ძებნა</button>
-      {error && <p className="g-search-error">{error}</p>}
+      </div>
+      <button type="submit">⌕ &nbsp; ოთახების ძებნა</button>
+      {error && <p className="form-error">{error}</p>}
     </form>
   );
 }

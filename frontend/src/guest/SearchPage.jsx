@@ -15,33 +15,25 @@ export default function SearchPage() {
 
   return (
     <>
-      <section className="g-band">
-        <div className="g-container">
+      <section className="search-band">
+        <div className="wrap">
           {/* key: URL რომ შეიცვლება (მაგ. მენიუდან "ოთახები"), ფორმაც ხელახლა ივსება URL-იდან */}
-          <SearchForm
-            key={params.toString()}
-            flat
-            initial={{
-              checkIn,
-              checkOut,
-              adults: params.get("adults") || "",
-              children: params.get("children") || "",
-            }}
-          />
+          <SearchForm key={params.toString()} initial={{ checkIn, checkOut, adults: params.get("adults"), children: params.get("children") }} />
         </div>
       </section>
 
-      <section className="g-container g-page">
-        <h1>თავისუფალი ნომრები</h1>
-        {searched && nights > 0 ? (
-          <p className="g-muted">
-            {checkIn} → {checkOut} · {nights} ღამე · {adults + kids} სტუმარი
+      <section className="rooms">
+        <div className="wrap">
+          <div className="section-heading">
+            <h2>▤ &nbsp; თავისუფალი ნომრები</h2>
+          </div>
+          <p className="state">
+            {searched && nights > 0
+              ? `${checkIn} → ${checkOut} · ${nights} ღამე · ${adults + kids} სტუმარი`
+              : "აირჩიეთ თარიღები და სტუმრების რაოდენობა, რომ ნახოთ ზუსტი ხელმისაწვდომობა და ფასი."}
           </p>
-        ) : (
-          <p className="g-muted">აირჩიეთ თარიღები და სტუმრების რაოდენობა, რომ ნახოთ ზუსტი ხელმისაწვდომობა და ფასი.</p>
-        )}
-
-        <RoomResults search={searched ? { checkIn, checkOut, adults, kids } : null} />
+          <RoomResults search={searched ? { checkIn, checkOut, adults, kids } : null} />
+        </div>
       </section>
     </>
   );

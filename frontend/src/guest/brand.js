@@ -1,14 +1,22 @@
 export const BRAND = {
-  name: "Surami Forest",
-  subtitle: "სასტუმრო",
-  eyebrow: "Surami Forest",
-  heroTitle: "დასვენება სიმშვიდეში",
-  heroText: "სისუფთავე, კომფორტი და მყუდრო გარემო.",
-  phone: "+995 579 86 42 42",
-  email: "nk360dk@gmail.com",
-  address: "imedashvilis 15 street",
+  name: "სურამის ტყე",
+  subtitle: "Hotel Surami Forest",
+  eyebrow: "HOTEL SURAMI FOREST",
+  heroTitle: "დასვენება ბუნების გულში",
+  heroText: "სიმშვიდე, სისუფთავე და კომფორტი სურამში, ტყის გარემოში.",
+
+  // საკონტაქტო ინფორმაცია: ჩაწერე რეალური
+  phone: "",
+  email: "",
+  address: "სურამი, საქართველო",
+  hours: "",
+  checkIn: "",
+  checkOut: "",
+  facebook: "", // მაგ. "https://www.facebook.com/..."
+  mapEmbedUrl: "", // Google Maps → გაზიარება → რუკის ჩაშენება → src="..."-ის მნიშვნელობა
 };
 
+// კორპუსების ქართული სახელები (ბაზაში ინახება "A", "B")
 export const BLOCK_NAMES = {
   A: "პირველი კორპუსი",
   B: "მეორე კორპუსი",

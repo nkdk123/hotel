@@ -1,9 +1,11 @@
-import { ArrowLeft, BedDouble, Building2, Layers, Users } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { api, errorMessages } from "../api";
 import { addDays, nightsBetween, shiftISO } from "./dates";
 import { TYPE_LABELS, blockName } from "./labels";
+import { BRAND } from "./brand";
+import GuestOptions from "./GuestOptions";
+import RoomPhotos from "./RoomPhotos";
 
 export default function RoomPage() {
   const { id } = useParams();
@@ -16,8 +18,8 @@ export default function RoomPage() {
   // ბარათიდან მოსული არჩევანი (თუ არის)
   const [checkIn, setCheckIn] = useState(params.get("check_in") || "");
   const [checkOut, setCheckOut] = useState(params.get("check_out") || "");
-  const [adults, setAdults] = useState(params.get("adults") || "");
-  const [kids, setKids] = useState(params.get("children") || "");
+  const [adults, setAdults] = useState(params.get("adults") || "2");
+  const [kids, setKids] = useState(params.get("children") || "0");
 
   // ხელმისაწვდომობის შედეგი ინახება იმ არჩევანთან ერთად, რომლისთვისაც გამოითვალა
   const [availability, setAvailability] = useState({ key: "", value: null });
@@ -74,28 +76,16 @@ export default function RoomPage() {
 
   const backTo = params.toString() ? `/search?${params}` : "/search";
 
-  if (notFound) {
+  if (notFound || error || !room) {
     return (
-      <section className="g-container g-page">
-        <h1>ნომერი ვერ მოიძებნა</h1>
-        <Link className="g-link" to="/search">
-          ← ყველა ნომერი
-        </Link>
-      </section>
-    );
-  }
-  if (error) {
-    return (
-      <section className="g-container g-page">
-        <p className="g-error">{error}</p>
-      </section>
-    );
-  }
-  if (!room) {
-    return (
-      <section className="g-container g-page">
-        <p className="g-muted">იტვირთება...</p>
-      </section>
+      <div className="wrap">
+        <div className="content">
+          <section>
+            {notFound ? <h2>ნომერი ვერ მოიძებნა</h2> : <p className="state">{error || "იტვირთება..."}</p>}
+            <Link to="/search">← ყველა ნომერი</Link>
+          </section>
+        </div>
+      </div>
     );
   }
 
@@ -108,99 +98,111 @@ export default function RoomPage() {
     adults: adults || "0",
     children: kids || "0",
   });
+  const type = TYPE_LABELS[room.room_type] || room.room_type;
+  const place = [blockName(room.block), `სართული ${room.floor}`].filter(Boolean).join(" · ");
+  const canBook = ready && !tooMany && available === true;
 
   return (
-    <section className="g-container g-page">
-      <Link className="g-link" to={backTo}>
-        <ArrowLeft size={16} /> ყველა ნომერი
-      </Link>
-
-      <h1 className="g-room-title">ნომერი {room.number}</h1>
-      <p className="g-muted">{[blockName(room.block), `სართული ${room.floor}`].filter(Boolean).join(" · ")}</p>
-
-      <div className="g-room-layout">
+    <div className="wrap">
+      <div className="crumb">
+        <Link to="/">მთავარი</Link> / <Link to={backTo}>ოთახები</Link> / ნომერი {room.number}
+      </div>
+      <div className="heading">
         <div>
-          {/* გალერეა: ფოტოები ცალკე ნაბიჯზე დაემატება */}
-          <div className="g-gallery">
-            <BedDouble size={64} strokeWidth={1.2} />
-            <span>ფოტოები მალე დაემატება</span>
+          <div className="eyebrow">HOTEL SURAMI FOREST / ROOMS</div>
+          <h1>ნომერი {room.number}</h1>
+          <div className="sub">
+            {type} · {place}
           </div>
-
-          <ul className="g-facts">
-            <li>
-              <Users size={20} /> მაქს. {room.capacity} სტუმარი
-            </li>
-            <li>
-              <BedDouble size={20} /> {TYPE_LABELS[room.room_type] || room.room_type}
-            </li>
-            {room.block && (
-              <li>
-                <Building2 size={20} /> {blockName(room.block)}
-              </li>
-            )}
-            <li>
-              <Layers size={20} /> სართული {room.floor}
-            </li>
-          </ul>
-
-          <h2 className="g-section-title">აღწერა</h2>
-          <p>{room.description || "ნომრის დეტალური აღწერა მალე დაემატება."}</p>
         </div>
+        <div className="pill">🌲 სურამი · ტყის გარემო</div>
+      </div>
 
-        <aside className="g-panel">
-          <div className="g-price big">
-            {room.price_per_night}
-            <small>ღამეში</small>
+      <RoomPhotos key={room.id} room={room} />
+
+      <div className="sf-mobile-room-head">
+        <h1>ნომერი {room.number}</h1>
+        <div className="sf-room-meta">
+          <span>♙ მაქს. {room.capacity} სტუმარი</span>
+          <span>▤ {place}</span>
+        </div>
+      </div>
+
+      <div className="content">
+        <section>
+          <h2>ნომრის შესახებ</h2>
+          <p className="desc">{room.description || "ნომრის დეტალური აღწერა მალე დაემატება."}</p>
+          <div className="rule">
+            <h2>რა დაგხვდებათ ნომერში</h2>
+            <div className="features">
+              <div className="feature">
+                <span>♙</span> მაქს. {room.capacity} სტუმარი
+              </div>
+              <div className="feature">
+                <span>▤</span> {type}
+              </div>
+              {room.block && (
+                <div className="feature">
+                  <span>▣</span> {blockName(room.block)}
+                </div>
+              )}
+              <div className="feature">
+                <span>♢</span> სართული {room.floor}
+              </div>
+            </div>
           </div>
+          <div className="rule">
+            <h2>დაჯავშნის პირობები</h2>
+            <p>
+              {BRAND.checkIn && BRAND.checkOut
+                ? `ჩასვლა ${BRAND.checkIn} · გასვლა ${BRAND.checkOut}`
+                : "შესვლისა და გასვლის საათები დაზუსტდება სასტუმროს ადმინისტრაციასთან."}
+            </p>
+          </div>
+        </section>
 
-          <label className="g-field">
-            <span>ჩასვლის თარიღი</span>
-            <input type="date" value={checkIn} min={addDays(0)} onChange={(e) => onCheckIn(e.target.value)} />
-          </label>
-          <label className="g-field">
-            <span>გასვლის თარიღი</span>
-            <input type="date" value={checkOut} min={checkIn ? shiftISO(checkIn, 1) : addDays(1)} onChange={(e) => setCheckOut(e.target.value)} />
-          </label>
-          <label className="g-field">
-            <span>ზრდასრულები</span>
-            <select value={adults} onChange={(e) => setAdults(e.target.value)}>
-              <option value="">აირჩიეთ</option>
-              {[1, 2, 3, 4, 5, 6].map((n) => (
-                <option key={n} value={n}>
-                  {n} ზრდასრული
-                </option>
-              ))}
+        <aside className="booking" id="booking">
+          <h3>დაგეგმეთ დასვენება</h3>
+          <div className="price-big">
+            {room.price_per_night} ₾<small>ღამეში</small>
+          </div>
+          <p className="hint">შეარჩიეთ სასურველი თარიღები, რომ ნახოთ ხელმისაწვდომობა და ჯამური ფასი.</p>
+          {/* შედეგი თარიღების არჩევისთანავე ითვლება; submit მხოლოდ შეუვსებელ ველებს აჩვენებს */}
+          <form onSubmit={(e) => e.preventDefault()}>
+            <label htmlFor="arrival">ჩასვლის თარიღი</label>
+            <input id="arrival" type="date" value={checkIn} min={addDays(0)} onChange={(e) => onCheckIn(e.target.value)} required />
+            <label htmlFor="departure">გასვლის თარიღი</label>
+            <input id="departure" type="date" value={checkOut} min={checkIn ? shiftISO(checkIn, 1) : addDays(1)} onChange={(e) => setCheckOut(e.target.value)} required />
+            <label htmlFor="adults">ზრდასრულები</label>
+            <select id="adults" value={adults} onChange={(e) => setAdults(e.target.value)}>
+              <GuestOptions />
             </select>
-          </label>
-          <label className="g-field">
-            <span>ბავშვები</span>
-            <select value={kids} onChange={(e) => setKids(e.target.value)}>
-              <option value="">აირჩიეთ</option>
-              {[0, 1, 2, 3, 4].map((n) => (
-                <option key={n} value={n}>
-                  {n === 0 ? "ბავშვების გარეშე" : `${n} ბავშვი`}
-                </option>
-              ))}
+            <label htmlFor="children">ბავშვები</label>
+            <select id="children" value={kids} onChange={(e) => setKids(e.target.value)}>
+              <GuestOptions children_ />
             </select>
-          </label>
 
-          {checkIn && checkOut && nights <= 0 && <p className="g-error">გასვლის თარიღი უნდა იყოს ჩასვლის თარიღის შემდეგ.</p>}
-          {!ready && !(checkIn && checkOut && nights <= 0) && <p className="g-muted">აირჩიეთ თარიღები და სტუმრების რაოდენობა, რომ ნახოთ ხელმისაწვდომობა და ჯამური ფასი.</p>}
-          {ready && tooMany && <p className="g-error">ეს ნომერი მაქსიმუმ {room.capacity} სტუმარს იტევს.</p>}
-          {ready && !tooMany && available === null && <p className="g-muted">მოწმდება...</p>}
-          {ready && !tooMany && available === false && <p className="g-error">ამ თარიღებზე ნომერი დაკავებულია. სცადეთ სხვა თარიღები.</p>}
-          {ready && !tooMany && available === true && (
-            <>
-              <p className="g-total">
-                {nights} ღამე · ჯამი: <strong>{(nights * Number(room.price_per_night)).toFixed(2)}</strong>
-              </p>
-              <Link className="g-btn g-btn-dark g-block" to={`/book?${bookQuery}`}>
-                დაჯავშნა
-              </Link>
-            </>
-          )}
+            {checkIn && checkOut && nights <= 0 && <p className="form-error">გასვლის თარიღი უნდა იყოს ჩასვლის თარიღის შემდეგ.</p>}
+            {ready && tooMany && <p className="form-error">ეს ნომერი მაქსიმუმ {room.capacity} სტუმარს იტევს.</p>}
+            {ready && !tooMany && available === null && <p className="state">მოწმდება...</p>}
+            {ready && !tooMany && available === false && <p className="form-error">ამ თარიღებზე ნომერი დაკავებულია. სცადეთ სხვა თარიღები.</p>}
+            {canBook ? (
+              <>
+                <p className="total">
+                  {nights} ღამე · ჯამი: <strong>{(nights * Number(room.price_per_night)).toFixed(2)} ₾</strong>
+                </p>
+                <Link className="submit" to={`/book?${bookQuery}`}>
+                  დაჯავშნა →
+                </Link>
+              </>
+            ) : (
+              <button className="submit" type="submit">
+                ხელმისაწვდომობის შემოწმება →
+              </button>
+            )}
+          </form>
         </aside>
       </div>
-    </section>
+    </div>
   );
 }

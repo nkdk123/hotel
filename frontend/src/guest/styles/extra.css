@@ -1,0 +1,16 @@
+/* მცირე დამატებები React-ის ფუნქციონალისთვის (ორიგინალ დიზაინში ეს ელემენტები არ იყო) */
+.form-error{grid-column:1/-1;color:#9b2c2c;font-size:13px;margin:8px 12px 0}
+.state{color:#66766c;font-size:14px}
+.search-band{background:var(--deep);padding:28px 0}
+.room-grid .room>a{display:block}
+.booking a.submit{display:block;text-align:center}
+.booking .price-big{font-size:26px;font-weight:800;margin:0 0 14px}
+.booking .price-big small{font-size:12px;font-weight:500;margin-left:6px}
+.booking .total{font-size:14px;margin:16px 0 0}
+.photo-card.plain{cursor:default}
+@media(max-width:760px){
+  body.sf-search .search{grid-template-columns:1fr 1fr!important}
+  body.sf-search .rooms{padding-top:28px}
+  body.sf-activities .page-hero{border-radius:16px;margin:0 11px;min-height:255px}
+}
+.benefit .symbol{display:flex;flex:none}
