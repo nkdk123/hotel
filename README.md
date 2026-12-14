@@ -39,7 +39,9 @@ All of this makes communication with the hotel easier for everyone.
 
 ## Live demo
 
-Demo link: _add after deploy_
+**Live demo: https://hotel-demo-nkdk.netlify.app**
+
+The API is hosted on Render's free plan, so the first request after a period of inactivity can take about 50 seconds while the server wakes up.
 
 The demo database is reset whenever the server restarts, so any changes you make are temporary. Sample accounts (password for all: `demo12345`):
 
