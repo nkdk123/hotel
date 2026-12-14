@@ -14,7 +14,6 @@ An admin panel lets the admin create accounts for staff members and control what
 | --- | --- |
 | Admin | Manage users and rooms, plus everything below |
 | Receptionist | Create and cancel bookings, check guests in and out, manage guests |
-| Housekeeping | Staff access to the system |
 
 - Role-based permissions enforced on the API
 - Booking lifecycle: confirmed, checked in, checked out, cancelled, no show
@@ -49,7 +48,6 @@ The demo database is reset whenever the server restarts, so any changes you make
 | --- | --- |
 | Admin | admin@demo.com |
 | Receptionist | reception@demo.com |
-| Housekeeping | housekeeping@demo.com |
 | Guest | nino@demo.com |
 
 The staff panel is at `/staff`.

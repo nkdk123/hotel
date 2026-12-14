@@ -15,7 +15,6 @@ DEMO_PASSWORD = "demo12345"
 DEMO_STAFF = [
     ("admin@demo.com", "Demo", "Admin", User.Role.ADMIN),
     ("reception@demo.com", "Demo", "Receptionist", User.Role.RECEPTIONIST),
-    ("housekeeping@demo.com", "Demo", "Housekeeper", User.Role.HOUSEKEEPING),
 ]
 
 DEMO_GUESTS = [
