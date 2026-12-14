@@ -37,6 +37,21 @@ The guest site is responsive and works on mobile.
 
 All of this makes communication with the hotel easier for everyone.
 
+## Live demo
+
+Demo link: _add after deploy_
+
+The demo database is reset whenever the server restarts, so any changes you make are temporary. Sample accounts (password for all: `demo12345`):
+
+| Role | Email |
+| --- | --- |
+| Admin | admin@demo.com |
+| Receptionist | reception@demo.com |
+| Housekeeping | housekeeping@demo.com |
+| Guest | nino@demo.com |
+
+The staff panel is at `/staff`.
+
 ## Tech stack
 
 - **Backend:** Python, Django, Django REST Framework, JWT authentication (SimpleJWT), SQLite
