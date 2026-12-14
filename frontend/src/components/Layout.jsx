@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from "react-router-dom";
-import { useAuth } from "../auth";
+import { useAuth } from "../authContext";
 
 // მენიუს ელემენტები და ვის უჩანს
 const NAV = [

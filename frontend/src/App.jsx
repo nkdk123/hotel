@@ -1,5 +1,5 @@
 import { Navigate, Outlet, Route, Routes } from "react-router-dom";
-import { useAuth } from "./auth";
+import { useAuth } from "./authContext";
 import Layout from "./components/Layout";
 import RequireRole from "./components/RequireRole";
 import AboutPage from "./guest/AboutPage";

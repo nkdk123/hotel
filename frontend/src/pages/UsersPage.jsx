@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { api, errorMessages } from "../api";
-import { useAuth } from "../auth";
+import { useAuth } from "../authContext";
 
 const EMPTY = {
   email: "",
@@ -29,8 +29,10 @@ export default function UsersPage() {
   }, []);
 
   useEffect(() => {
-    loadUsers();
-  }, [loadUsers]);
+    api("/users/")
+      .then(setUsers)
+      .catch((err) => setLoadError(errorMessages(err).join(" ")));
+  }, []);
 
   const onChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { api, errorMessages } from "../api";
-import { useAuth } from "../auth";
+import { useAuth } from "../authContext";
 
 const TYPES = ["single", "double", "twin", "family", "suite"];
 const EMPTY = {
@@ -32,8 +32,10 @@ export default function RoomsPage() {
   }, []);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    api("/rooms/")
+      .then(setRooms)
+      .catch((err) => setActionError(errorMessages(err).join(" ")));
+  }, []);
 
   const onChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 

@@ -1,5 +1,5 @@
 import { Navigate, Outlet } from "react-router-dom";
-import { useAuth } from "../auth";
+import { useAuth } from "../authContext";
 
 export default function RequireRole({ roles, loginPath = "/staff/login" }) {
   const { user, loading, logout } = useAuth();
