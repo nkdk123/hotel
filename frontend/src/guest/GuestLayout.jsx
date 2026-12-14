@@ -1,26 +1,28 @@
 import { useEffect, useLayoutEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { BRAND } from "./brand";
+import { useLang } from "../i18n/LanguageContext";
 import extraCss from "./styles/extra.css?inline";
 import homeCss from "./styles/home.css?inline";
 import innerCss from "./styles/inner.css?inline";
 import roomCss from "./styles/room.css?inline";
 
+// label = key in src/i18n/*.js
 const NAV = [
-  { to: "/", label: "მთავარი", end: true },
-  { to: "/search", label: "ოთახები" },
-  { to: "/about", label: "ჩვენ შესახებ" },
-  { to: "/gallery", label: "გალერეა" },
-  { to: "/contact", label: "კონტაქტი" },
+  { to: "/", label: "nav.home", end: true },
+  { to: "/search", label: "nav.rooms" },
+  { to: "/about", label: "nav.about" },
+  { to: "/gallery", label: "nav.gallery" },
+  { to: "/contact", label: "nav.contact" },
 ];
 
 const DRAWER = [
-  { to: "/", icon: "⌂", label: "მთავარი", end: true },
-  { to: "/search", icon: "▤", label: "ნომრები" },
-  { to: "/about", icon: "▦", label: "სასტუმრო" },
-  { to: "/activities", icon: "♧", label: "აქტივობები" },
-  { to: "/gallery", icon: "△", label: "გალერეა" },
-  { to: "/contact", icon: "♧", label: "კონტაქტი" },
+  { to: "/", icon: "⌂", label: "nav.home", end: true },
+  { to: "/search", icon: "▤", label: "nav.rooms" },
+  { to: "/about", icon: "▦", label: "nav.hotel" },
+  { to: "/activities", icon: "♧", label: "nav.activities" },
+  { to: "/gallery", icon: "△", label: "nav.gallery" },
+  { to: "/contact", icon: "♧", label: "nav.contact" },
 ];
 
 // თითო გვერდს თავისი სტილი და body-ის კლასი აქვს, ისევე როგორც ორიგინალ HTML-ში
@@ -31,6 +33,8 @@ function pageOf(pathname) {
 const cssOf = (page) => (page === "room" ? roomCss : page === "home" || page === "search" ? homeCss : innerCss);
 
 export default function GuestLayout() {
+  const { t, lang, setLang } = useLang();
+  const otherLang = lang === "en" ? "ka" : "en";
   const { pathname, key } = useLocation();
   const page = pageOf(pathname);
   const isRoom = page === "room";
@@ -61,7 +65,7 @@ export default function GuestLayout() {
   const menuProps = {
     id: "menuBtn",
     type: "button",
-    "aria-label": "მენიუს გახსნა",
+    "aria-label": t("nav.openMenu"),
     "aria-expanded": menuOpen,
     onClick: () => setOpenedAt(key),
   };
@@ -72,20 +76,20 @@ export default function GuestLayout() {
 
       <header className="topbar">
         <div className="wrap nav">
-          <Link to="/" className="brand" aria-label="მთავარი">
-            <img src="/assets/logo.png" alt={BRAND.name} />
+          <Link to="/" className="brand" aria-label={t("nav.home")}>
+            <img src="/assets/logo.png" alt={t("brand.name")} />
           </Link>
-          <nav className="navlinks" aria-label="მთავარი ნავიგაცია">
+          <nav className="navlinks" aria-label={t("nav.main")}>
             {NAV.map((item) => (
               <NavLink key={item.to} to={item.to} end={item.end}>
-                {item.label}
+                {t(item.label)}
               </NavLink>
             ))}
           </nav>
           {isRoom ? (
             <>
               <a className="btn" href="#booking">
-                დაჯავშნა →
+                {t("cta.book")} →
               </a>
               <button className="menu" {...menuProps}>
                 ☰
@@ -93,9 +97,11 @@ export default function GuestLayout() {
             </>
           ) : (
             <div className="actions">
-              <span className="lang">KA</span>
+              <button type="button" className="lang" onClick={() => setLang(otherLang)} aria-label={t("lang.switch")}>
+                {otherLang.toUpperCase()}
+              </button>
               <Link className="book-btn" to="/search">
-                ▦ დაჯავშნა
+                ▦ {t("cta.book")}
               </Link>
               <button className="menu-btn" {...menuProps}>
                 ☰
@@ -112,18 +118,18 @@ export default function GuestLayout() {
       {isRoom ? (
         <section className="footer-forest">
           <div className="inner">
-            <p>დაგვიკავშირდით და დაგეგმეთ თქვენი დასვენება</p>
+            <p>{t("footer.tagline")}</p>
             <a className="btn" href="#booking">
-              დაჯავშნა ახლავე →
+              {t("cta.bookNow")} →
             </a>
           </div>
         </section>
       ) : (
         <section className="forest-footer">
           <div className="footer-row">
-            <p>დაგვიკავშირდით და დაგეგმეთ თქვენი დასვენება</p>
+            <p>{t("footer.tagline")}</p>
             <Link className="cream-btn" to={isHome ? "/search" : "/contact"}>
-              {isHome ? "▦ დაჯავშნა ახლავე →" : "▦ დაგვიკავშირდით →"}
+              ▦ {isHome ? t("cta.bookNow") : t("cta.contactUs")} →
             </Link>
           </div>
         </section>
@@ -131,21 +137,21 @@ export default function GuestLayout() {
 
       <nav className="simple-footer-nav">
         <div className="wrap">
-          <Link to="/">მთავარი</Link>
-          <Link to="/search">ნომრები</Link>
-          <Link to="/about">ჩვენ შესახებ</Link>
-          <Link to="/gallery">გალერეა</Link>
-          <Link to="/contact">კონტაქტი</Link>
+          {NAV.map((item) => (
+            <Link key={item.to} to={item.to}>
+              {t(item.label)}
+            </Link>
+          ))}
         </div>
       </nav>
       <footer className="copyright">
-        © {new Date().getFullYear()} {BRAND.name} · {BRAND.subtitle}
+        © {new Date().getFullYear()} {t("brand.name")} · {t("brand.subtitle")}
       </footer>
 
       <div className={`sf-mobile-drawer ${menuOpen ? "open" : ""}`} aria-hidden={!menuOpen}>
         <div className="sf-drawer-head">
-          <img src="/assets/logo.png" alt={BRAND.name} />
-          <button type="button" className="sf-drawer-close" aria-label="მენიუს დახურვა" onClick={close}>
+          <img src="/assets/logo.png" alt={t("brand.name")} />
+          <button type="button" className="sf-drawer-close" aria-label={t("nav.closeMenu")} onClick={close}>
             ×
           </button>
         </div>
@@ -153,16 +159,19 @@ export default function GuestLayout() {
           {DRAWER.map((item) => (
             <Link key={item.to} to={item.to} onClick={close}>
               <span>{item.icon}</span>
-              {item.label}
+              {t(item.label)}
             </Link>
           ))}
         </div>
         <div className="sf-drawer-bottom">
-          <div>☎ &nbsp; {BRAND.phone || "საკონტაქტო ინფორმაცია"}</div>
-          <div>⌖ &nbsp; {BRAND.address}</div>
+          <div>☎ &nbsp; {BRAND.phone || t("drawer.contactInfo")}</div>
+          <div>⌖ &nbsp; {t("brand.address")}</div>
           <Link to="/search" onClick={close}>
-            ▦ &nbsp; დაჯავშნა ახლავე →
+            ▦ &nbsp; {t("cta.bookNow")} →
           </Link>
+          <button type="button" className="sf-drawer-lang" onClick={() => setLang(otherLang)}>
+            {t("lang.switch")}: {otherLang.toUpperCase()}
+          </button>
         </div>
       </div>
     </>

@@ -1,21 +1,7 @@
-// slug უნდა ემთხვეოდეს ფოტოების ფოლდერს: src/assets/activities/<slug>/
+// slug must match the photo folder: src/assets/activities/<slug>/
+// Title and text are translated: activity.<slug>.title / activity.<slug>.text in src/i18n/*.js
 export const ACTIVITIES = [
-  {
-    slug: "pool",
-    title: "აუზი",
-    text: "აუზი ჩვენი სტუმრების დასასვენებლად.",
-    details: [], // მაგ.: ["სამუშაო საათები: 10:00-20:00", "ბავშვთა განყოფილება"]
-  },
-  {
-    slug: "table-tennis",
-    title: "სამაგიდო ტენისი",
-    text: "სამაგიდო ტენისი მეგობრებთან და ოჯახთან ერთად გასართობად.",
-    details: [],
-  },
-  {
-    slug: "music-hall",
-    title: "მუსიკალური დარბაზი",
-    text: "მუსიკალური დარბაზი ღონისძიებებისა და გასართობი საღამოებისთვის.",
-    details: [],
-  },
+  { slug: "pool", details: [] }, // details e.g.: ["Open 10:00-20:00"]
+  { slug: "table-tennis", details: [] },
+  { slug: "music-hall", details: [] },
 ];

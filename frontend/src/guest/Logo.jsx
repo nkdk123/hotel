@@ -1,8 +1,9 @@
-import { BRAND } from "./brand";
+import { useLang } from "../i18n/LanguageContext";
 
 // დროებითი ლოგო. ნამდვილი ლოგოს ფაილის (public/logo.svg) შემთხვევაში
-// ამ კომპონენტში <img src="/logo.svg" alt={BRAND.name} /> ჩასვი.
+// ამ კომპონენტში <img src="/logo.svg" alt={t("brand.name")} /> ჩასვი.
 export default function Logo() {
+  const { t } = useLang();
   return (
     <>
       <svg viewBox="0 0 64 48" width="54" height="42" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -16,8 +17,8 @@ export default function Logo() {
         <path d="M2 43 H62" />
       </svg>
       <span className="g-logo-text">
-        <strong>{BRAND.name}</strong>
-        <small>{BRAND.subtitle}</small>
+        <strong>{t("brand.name")}</strong>
+        <small>{t("brand.subtitle")}</small>
       </span>
     </>
   );

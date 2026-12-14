@@ -31,7 +31,7 @@ A guest can:
 - Read general information about the hotel and see what entertainment and activities are available
 - Browse the gallery and find the hotel's contact details
 
-The guest site is responsive and works on mobile.
+The guest site is responsive, works on mobile and is available in English (default) and Georgian. The language can be switched from the header (EN / KA) and the choice is remembered.
 
 > **Note: guests cannot book online yet.** A booking is completed through a payment, and I have not integrated a payment system because I don't have an agreement with any bank. For now I left this option out on purpose, so bookings are made by the reception staff. Everything else in the booking flow (availability search, check-in/out, cancellation) is already in place, so adding online payment later only means connecting a payment provider.
 
@@ -55,7 +55,7 @@ The staff panel is at `/staff`.
 ## Tech stack
 
 - **Backend:** Python, Django, Django REST Framework, JWT authentication (SimpleJWT), SQLite
-- **Frontend:** React, Vite, React Router
+- **Frontend:** React, Vite, React Router, a small custom i18n layer (`frontend/src/i18n/`)
 
 ## Getting started
 

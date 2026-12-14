@@ -2,10 +2,12 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { addDays, shiftISO } from "./dates";
 import GuestOptions from "./GuestOptions";
+import { useLang } from "../i18n/LanguageContext";
 
 // initial-ის მნიშვნელობები ტექსტია (URL-იდან)
 export default function SearchForm({ initial = {} }) {
   const navigate = useNavigate();
+  const { t } = useLang();
   const [checkIn, setCheckIn] = useState(initial.checkIn || "");
   const [checkOut, setCheckOut] = useState(initial.checkOut || "");
   const [adults, setAdults] = useState(initial.adults || "2");
@@ -21,7 +23,7 @@ export default function SearchForm({ initial = {} }) {
   const onSubmit = (e) => {
     e.preventDefault();
     if (checkOut <= checkIn) {
-      setError("გასვლის თარიღი უნდა იყოს ჩასვლის თარიღის შემდეგ.");
+      setError(t("error.checkoutAfterCheckin"));
       return;
     }
     setError("");
@@ -31,26 +33,26 @@ export default function SearchForm({ initial = {} }) {
   return (
     <form className="search" onSubmit={onSubmit}>
       <div className="field">
-        <label htmlFor="checkin">▦ &nbsp; ჩასვლის თარიღი</label>
+        <label htmlFor="checkin">▦ &nbsp; {t("field.checkIn")}</label>
         <input id="checkin" type="date" value={checkIn} min={addDays(0)} onChange={(e) => onCheckIn(e.target.value)} required />
       </div>
       <div className="field">
-        <label htmlFor="checkout">▦ &nbsp; გასვლის თარიღი</label>
+        <label htmlFor="checkout">▦ &nbsp; {t("field.checkOut")}</label>
         <input id="checkout" type="date" value={checkOut} min={checkIn ? shiftISO(checkIn, 1) : addDays(1)} onChange={(e) => setCheckOut(e.target.value)} required />
       </div>
       <div className="field">
-        <label htmlFor="adults">ზრდასრულები</label>
+        <label htmlFor="adults">{t("field.adults")}</label>
         <select id="adults" value={adults} onChange={(e) => setAdults(e.target.value)}>
           <GuestOptions />
         </select>
       </div>
       <div className="field">
-        <label htmlFor="children">ბავშვები</label>
+        <label htmlFor="children">{t("field.children")}</label>
         <select id="children" value={children} onChange={(e) => setChildren(e.target.value)}>
           <GuestOptions children_ />
         </select>
       </div>
-      <button type="submit">⌕ &nbsp; ოთახების ძებნა</button>
+      <button type="submit">⌕ &nbsp; {t("home.search")}</button>
       {error && <p className="form-error">{error}</p>}
     </form>
   );

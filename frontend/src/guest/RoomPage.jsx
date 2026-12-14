@@ -2,13 +2,15 @@ import { useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { api, errorMessages } from "../api";
 import { addDays, nightsBetween, shiftISO } from "./dates";
-import { TYPE_LABELS, blockName } from "./labels";
+import { typeLabel, blockName } from "./labels";
 import { BRAND } from "./brand";
 import GuestOptions from "./GuestOptions";
 import RoomPhotos from "./RoomPhotos";
+import { useLang } from "../i18n/LanguageContext";
 
 export default function RoomPage() {
   const { id } = useParams();
+  const { t } = useLang();
   const [params] = useSearchParams();
 
   const [room, setRoom] = useState(null);
@@ -81,8 +83,8 @@ export default function RoomPage() {
       <div className="wrap">
         <div className="content">
           <section>
-            {notFound ? <h2>ნომერი ვერ მოიძებნა</h2> : <p className="state">{error || "იტვირთება..."}</p>}
-            <Link to="/search">← ყველა ნომერი</Link>
+            {notFound ? <h2>{t("room.notFound")}</h2> : <p className="state">{error || t("results.loading")}</p>}
+            <Link to="/search">{t("room.allRooms")}</Link>
           </section>
         </div>
       </div>
@@ -91,113 +93,106 @@ export default function RoomPage() {
 
   const tooMany = guests > room.capacity;
   const available = availability.key === key ? availability.value : null;
-  const bookQuery = new URLSearchParams({
-    room: String(room.id),
-    check_in: checkIn,
-    check_out: checkOut,
-    adults: adults || "0",
-    children: kids || "0",
-  });
-  const type = TYPE_LABELS[room.room_type] || room.room_type;
-  const place = [blockName(room.block), `სართული ${room.floor}`].filter(Boolean).join(" · ");
+  const type = typeLabel(t, room.room_type);
+  const place = [blockName(t, room.block), t("room.floor", { n: room.floor })].filter(Boolean).join(" · ");
   const canBook = ready && !tooMany && available === true;
 
   return (
     <div className="wrap">
       <div className="crumb">
-        <Link to="/">მთავარი</Link> / <Link to={backTo}>ოთახები</Link> / ნომერი {room.number}
+        <Link to="/">{t("nav.home")}</Link> / <Link to={backTo}>{t("nav.rooms")}</Link> / {t("results.roomNumber", { number: room.number })}
       </div>
       <div className="heading">
         <div>
           <div className="eyebrow">HOTEL SURAMI FOREST / ROOMS</div>
-          <h1>ნომერი {room.number}</h1>
+          <h1>{t("results.roomNumber", { number: room.number })}</h1>
           <div className="sub">
             {type} · {place}
           </div>
         </div>
-        <div className="pill">🌲 სურამი · ტყის გარემო</div>
+        <div className="pill">{t("room.pill")}</div>
       </div>
 
       <RoomPhotos key={room.id} room={room} />
 
       <div className="sf-mobile-room-head">
-        <h1>ნომერი {room.number}</h1>
+        <h1>{t("results.roomNumber", { number: room.number })}</h1>
         <div className="sf-room-meta">
-          <span>♙ მაქს. {room.capacity} სტუმარი</span>
+          <span>♙ {t("plural.maxGuests", { n: room.capacity })}</span>
           <span>▤ {place}</span>
         </div>
       </div>
 
       <div className="content">
         <section>
-          <h2>ნომრის შესახებ</h2>
-          <p className="desc">{room.description || "ნომრის დეტალური აღწერა მალე დაემატება."}</p>
+          <h2>{t("room.about")}</h2>
+          <p className="desc">{room.description || t("room.descFallback")}</p>
           <div className="rule">
-            <h2>რა დაგხვდებათ ნომერში</h2>
+            <h2>{t("room.whatToExpect")}</h2>
             <div className="features">
               <div className="feature">
-                <span>♙</span> მაქს. {room.capacity} სტუმარი
+                <span>♙</span> {t("plural.maxGuests", { n: room.capacity })}
               </div>
               <div className="feature">
                 <span>▤</span> {type}
               </div>
               {room.block && (
                 <div className="feature">
-                  <span>▣</span> {blockName(room.block)}
+                  <span>▣</span> {blockName(t, room.block)}
                 </div>
               )}
               <div className="feature">
-                <span>♢</span> სართული {room.floor}
+                <span>♢</span> {t("room.floor", { n: room.floor })}
               </div>
             </div>
           </div>
           <div className="rule">
-            <h2>დაჯავშნის პირობები</h2>
+            <h2>{t("room.terms")}</h2>
             <p>
               {BRAND.checkIn && BRAND.checkOut
-                ? `ჩასვლა ${BRAND.checkIn} · გასვლა ${BRAND.checkOut}`
-                : "შესვლისა და გასვლის საათები დაზუსტდება სასტუმროს ადმინისტრაციასთან."}
+                ? t("room.hours", { checkIn: BRAND.checkIn, checkOut: BRAND.checkOut })
+                : t("room.hoursFallback")}
             </p>
           </div>
         </section>
 
         <aside className="booking" id="booking">
-          <h3>დაგეგმეთ დასვენება</h3>
+          <h3>{t("room.planStay")}</h3>
           <div className="price-big">
-            {room.price_per_night} ₾<small>ღამეში</small>
+            {room.price_per_night} ₾<small>{t("room.perNight")}</small>
           </div>
-          <p className="hint">შეარჩიეთ სასურველი თარიღები, რომ ნახოთ ხელმისაწვდომობა და ჯამური ფასი.</p>
+          <p className="hint">{t("room.hint")}</p>
           {/* შედეგი თარიღების არჩევისთანავე ითვლება; submit მხოლოდ შეუვსებელ ველებს აჩვენებს */}
           <form onSubmit={(e) => e.preventDefault()}>
-            <label htmlFor="arrival">ჩასვლის თარიღი</label>
+            <label htmlFor="arrival">{t("field.checkIn")}</label>
             <input id="arrival" type="date" value={checkIn} min={addDays(0)} onChange={(e) => onCheckIn(e.target.value)} required />
-            <label htmlFor="departure">გასვლის თარიღი</label>
+            <label htmlFor="departure">{t("field.checkOut")}</label>
             <input id="departure" type="date" value={checkOut} min={checkIn ? shiftISO(checkIn, 1) : addDays(1)} onChange={(e) => setCheckOut(e.target.value)} required />
-            <label htmlFor="adults">ზრდასრულები</label>
+            <label htmlFor="adults">{t("field.adults")}</label>
             <select id="adults" value={adults} onChange={(e) => setAdults(e.target.value)}>
               <GuestOptions />
             </select>
-            <label htmlFor="children">ბავშვები</label>
+            <label htmlFor="children">{t("field.children")}</label>
             <select id="children" value={kids} onChange={(e) => setKids(e.target.value)}>
               <GuestOptions children_ />
             </select>
 
-            {checkIn && checkOut && nights <= 0 && <p className="form-error">გასვლის თარიღი უნდა იყოს ჩასვლის თარიღის შემდეგ.</p>}
-            {ready && tooMany && <p className="form-error">ეს ნომერი მაქსიმუმ {room.capacity} სტუმარს იტევს.</p>}
-            {ready && !tooMany && available === null && <p className="state">მოწმდება...</p>}
-            {ready && !tooMany && available === false && <p className="form-error">ამ თარიღებზე ნომერი დაკავებულია. სცადეთ სხვა თარიღები.</p>}
+            {checkIn && checkOut && nights <= 0 && <p className="form-error">{t("error.checkoutAfterCheckin")}</p>}
+            {ready && tooMany && <p className="form-error">{t("room.tooMany", { n: room.capacity })}</p>}
+            {ready && !tooMany && available === null && <p className="state">{t("room.checking")}</p>}
+            {ready && !tooMany && available === false && <p className="form-error">{t("room.taken")}</p>}
             {canBook ? (
               <>
                 <p className="total">
-                  {nights} ღამე · ჯამი: <strong>{(nights * Number(room.price_per_night)).toFixed(2)} ₾</strong>
+                  {t("room.total", { nights: t("plural.night", { n: nights }) })} <strong>{(nights * Number(room.price_per_night)).toFixed(2)} ₾</strong>
                 </p>
-                <Link className="submit" to={`/book?${bookQuery}`}>
-                  დაჯავშნა →
+                <Link className="submit" to="/contact">
+                  {t("room.contactToBook")}
                 </Link>
               </>
             ) : (
               <button className="submit" type="submit">
-                ხელმისაწვდომობის შემოწმება →
+                {t("room.checkAvailability")}
               </button>
             )}
           </form>

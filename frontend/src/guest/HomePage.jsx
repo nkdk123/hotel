@@ -3,22 +3,20 @@ import { Link, useLocation } from "react-router-dom";
 import SearchForm from "./SearchForm";
 import SfIcon from "./SfIcon";
 import useMediaQuery from "./useMediaQuery";
+import { useLang } from "../i18n/LanguageContext";
 
+// key = prefix in src/i18n/*.js: home.card.<key>.title / .alt / .meta / .price
 const ROOM_CARDS = [
-  { title: "სტანდარტული ნომერი", photo: "/assets/room-double.jpg", alt: "სასტუმროს ორადგილიანი ოთახი", meta: "2 სტუმარი", price: "ფასი შეთანხმებით" },
-  { title: "ნომერი აივნით", photo: "/assets/room-balcony.jpg", alt: "სასტუმროს ნომრის აივანი", meta: "სტუმრების რაოდენობა დასაზუსტებელია" },
-  { title: "საოჯახო ნომერი", photo: "/assets/room-family.jpg", alt: "სასტუმროს საოჯახო ნომერი", meta: "ოჯახებისთვის" },
+  { key: "standard", photo: "/assets/room-double.jpg", hasPrice: true },
+  { key: "balcony", photo: "/assets/room-balcony.jpg" },
+  { key: "family", photo: "/assets/room-family.jpg" },
 ];
 
-const BENEFITS = [
-  { icon: "bed", lines: ["კომფორტული", "ოთახები"] },
-  { icon: "trees", lines: ["ტყის გარემო"] },
-  { icon: "flame", lines: ["მყუდრო", "გარემო"] },
-  { icon: "mountain", lines: ["აქტიური", "დასვენება"] },
-  { icon: "parking", lines: ["მოსახერხებელი", "მისვლა"] },
-];
+// translated as home.benefit.<icon>; "|" separates the two lines
+const BENEFITS = ["bed", "trees", "flame", "mountain", "parking"];
 
 export default function HomePage() {
+  const { t } = useLang();
   const { hash } = useLocation();
   const isMobile = useMediaQuery("(max-width: 760px)");
   // ტელეფონზე ძებნის ფორმა დამალულია, სანამ "დაჯავშნა ახლავე"-ს არ დააჭერენ
@@ -48,15 +46,15 @@ export default function HomePage() {
         <div className="wrap hero-inner">
           <div className="eyebrow">— HOTEL SURAMI FOREST —</div>
           <h1>
-            დასვენება <br />
-            ბუნების გულში
+            {t("brand.heroTitle1")} <br />
+            {t("brand.heroTitle2")}
           </h1>
-          <p>სიმშვიდე, სისუფთავე და კომფორტი სურამში, ტყის გარემოში.</p>
+          <p>{t("brand.heroText")}</p>
           <Link className="outline sf-desktop-hero-action" to="/gallery">
-            ▷ &nbsp; ფოტოების ნახვა
+            ▷ &nbsp; {t("home.viewPhotos")}
           </Link>
           <a className="outline sf-mobile-hero-action" href="#booking" onClick={openBooking}>
-            <SfIcon name="calendar" /> დაჯავშნა ახლავე →
+            <SfIcon name="calendar" /> {t("cta.bookNow")} →
           </a>
         </div>
       </section>
@@ -66,20 +64,23 @@ export default function HomePage() {
       <section className="benefits">
         <div className="wrap benefits-grid">
           {isMobile && search}
-          {BENEFITS.map(({ icon, lines }, i) => (
-            <div className="benefit" data-benefit={i + 1} key={icon}>
-              <span className="symbol">
-                <SfIcon name={icon} />
-              </span>{" "}
-              {lines[0]}
-              {lines[1] && (
-                <>
-                  <br />
-                  {lines[1]}
-                </>
-              )}
-            </div>
-          ))}
+          {BENEFITS.map((icon, i) => {
+            const lines = t(`home.benefit.${icon}`).split("|");
+            return (
+              <div className="benefit" data-benefit={i + 1} key={icon}>
+                <span className="symbol">
+                  <SfIcon name={icon} />
+                </span>{" "}
+                {lines[0]}
+                {lines[1] && (
+                  <>
+                    <br />
+                    {lines[1]}
+                  </>
+                )}
+              </div>
+            );
+          })}
         </div>
       </section>
 
@@ -87,41 +88,41 @@ export default function HomePage() {
         <div className="wrap intro">
           <div>
             <div className="mini-title">SURAMI FOREST —</div>
-            <h2>სასტუმრო „სურამის ტყე“</h2>
-            <p>თანამედროვე სასტუმრო სურამში, რომელიც გთავაზობთ მშვიდ გარემოში დასვენებას, კომფორტულ ოთახებს, გამაჯანსაღებელ ინფრასტრუქტურასა და დაუვიწყარ ემოციებს ბუნების გულში.</p>
+            <h2>{t("home.aboutTitle")}</h2>
+            <p>{t("home.aboutText")}</p>
             <div className="intro-actions">
               <Link className="solid" to="/about">
-                ჩვენ შესახებ →
+                {t("home.aboutLink")}
               </Link>
               <Link className="secondary" to="/gallery">
-                ▣ &nbsp; გალერეა
+                ▣ &nbsp; {t("home.galleryLink")}
               </Link>
             </div>
           </div>
-          <img className="intro-photo" src="/assets/pool.webp" alt="სასტუმროს აუზი და ეზო" />
+          <img className="intro-photo" src="/assets/pool.webp" alt={t("home.poolAlt")} />
         </div>
       </section>
 
       <section className="rooms" id="rooms">
         <div className="wrap">
           <div className="section-heading">
-            <h2>▤ &nbsp; ჩვენი ოთახები</h2>
+            <h2>▤ &nbsp; {t("home.roomsTitle")}</h2>
             <Link className="all-rooms" to="/search">
-              ოთახის დეტალები →
+              {t("home.roomsLink")}
             </Link>
           </div>
           <div className="room-grid">
             {ROOM_CARDS.map((card) => (
-              <article className="room" key={card.title}>
-                <Link to="/search" aria-label={card.title}>
-                  <img src={card.photo} alt={card.alt} loading="lazy" decoding="async" />
+              <article className="room" key={card.key}>
+                <Link to="/search" aria-label={t(`home.card.${card.key}.title`)}>
+                  <img src={card.photo} alt={t(`home.card.${card.key}.alt`)} loading="lazy" decoding="async" />
                 </Link>
                 <div className="room-content">
-                  <h3>{card.title}</h3>
+                  <h3>{t(`home.card.${card.key}.title`)}</h3>
                   <div className="room-bottom">
-                    <span className="room-meta">♙ {card.meta}</span>
-                    {card.price && <span className="price">{card.price}</span>}
-                    <Link className="round-link" to="/search" aria-label="ნომრის დეტალები">
+                    <span className="room-meta">♙ {t(`home.card.${card.key}.meta`)}</span>
+                    {card.hasPrice && <span className="price">{t(`home.card.${card.key}.price`)}</span>}
+                    <Link className="round-link" to="/search" aria-label={t("home.roomDetails")}>
                       →
                     </Link>
                   </div>

@@ -2,9 +2,11 @@ import { useSearchParams } from "react-router-dom";
 import { nightsBetween } from "./dates";
 import RoomResults from "./RoomResults";
 import SearchForm from "./SearchForm";
+import { useLang } from "../i18n/LanguageContext";
 
 export default function SearchPage() {
   const [params] = useSearchParams();
+  const { t } = useLang();
   const searched = params.has("check_in") && params.has("check_out");
 
   const checkIn = params.get("check_in") || "";
@@ -25,12 +27,12 @@ export default function SearchPage() {
       <section className="rooms">
         <div className="wrap">
           <div className="section-heading">
-            <h2>▤ &nbsp; თავისუფალი ნომრები</h2>
+            <h2>▤ &nbsp; {t("search.availableRooms")}</h2>
           </div>
           <p className="state">
             {searched && nights > 0
-              ? `${checkIn} → ${checkOut} · ${nights} ღამე · ${adults + kids} სტუმარი`
-              : "აირჩიეთ თარიღები და სტუმრების რაოდენობა, რომ ნახოთ ზუსტი ხელმისაწვდომობა და ფასი."}
+              ? t("search.summary", { checkIn, checkOut, nights: t("plural.night", { n: nights }), guests: t("plural.guest", { n: adults + kids }) })
+              : t("search.prompt")}
           </p>
           <RoomResults search={searched ? { checkIn, checkOut, adults, kids } : null} />
         </div>

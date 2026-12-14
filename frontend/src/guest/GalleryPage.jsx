@@ -2,35 +2,37 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import Lightbox from "./Lightbox";
 import { GALLERY_IMAGES, categoryLabel } from "./media";
+import { useLang } from "../i18n/LanguageContext";
 
 export default function GalleryPage() {
+  const { t } = useLang();
   const [category, setCategory] = useState("all");
   const [open, setOpen] = useState(null); // ინდექსი ნაჩვენებ სიაში ან null
 
   const categories = useMemo(() => [...new Set(GALLERY_IMAGES.map((i) => i.category))], []);
-  const visible = category === "all" ? GALLERY_IMAGES : GALLERY_IMAGES.filter((i) => i.category === category);
+  const visible = (category === "all" ? GALLERY_IMAGES : GALLERY_IMAGES.filter((i) => i.category === category)).map((img) => ({ ...img, alt: categoryLabel(t, img.category) }));
 
   return (
     <>
       <section className="page-hero">
         <div className="wrap">
           <div className="eyebrow">— HOTEL SURAMI FOREST —</div>
-          <h1>ფოტოგალერეა</h1>
-          <p>სასტუმროს გარემო, ნომრები და ტყის ხედები — ერთ სივრცეში.</p>
+          <h1>{t("gallery.title")}</h1>
+          <p>{t("gallery.sub")}</p>
         </div>
       </section>
 
       <section className="inner-section">
         <div className="wrap">
-          <h2>სასტუმრო ფოტოებში</h2>
-          <p className="lead">სასტუმროსა და ნომრების რეალური ფოტოები. დააჭირეთ ფოტოს გასადიდებლად.</p>
+          <h2>{t("gallery.heading")}</h2>
+          <p className="lead">{t("gallery.lead")}</p>
           <div className="gallery-filter">
             <button className={category === "all" ? "active" : ""} onClick={() => setCategory("all")}>
-              ყველა ფოტო
+              {t("gallery.all")}
             </button>
             {categories.map((c) => (
               <button key={c} className={category === c ? "active" : ""} onClick={() => setCategory(c)}>
-                {categoryLabel(c)}
+                {categoryLabel(t, c)}
               </button>
             ))}
           </div>
@@ -47,10 +49,10 @@ export default function GalleryPage() {
 
       <section className="page-cta">
         <div className="wrap">
-          <h2>მოგეწონათ ნომერი?</h2>
-          <p>იხილეთ ნომრები და შეარჩიეთ სასურველი თარიღები.</p>
+          <h2>{t("gallery.ctaTitle")}</h2>
+          <p>{t("gallery.ctaText")}</p>
           <Link className="solid" to="/search">
-            ნომრების ნახვა →
+            {t("gallery.ctaBtn")}
           </Link>
         </div>
       </section>

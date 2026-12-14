@@ -2,8 +2,10 @@ import { useState } from "react";
 import { ACTIVITIES } from "./content";
 import Lightbox from "./Lightbox";
 import { activityImages } from "./media";
+import { useLang } from "../i18n/LanguageContext";
 
 export default function ActivitiesPage() {
+  const { t } = useLang();
   const [viewer, setViewer] = useState(null); // { images, index } ან null
 
   return (
@@ -11,17 +13,18 @@ export default function ActivitiesPage() {
       <section className="page-hero">
         <div className="wrap">
           <div className="eyebrow">— HOTEL SURAMI FOREST —</div>
-          <h1>აქტივობები</h1>
-          <p>დასვენების მრავალფეროვანი შესაძლებლობები ჩვენს სტუმრებს.</p>
+          <h1>{t("activities.title")}</h1>
+          <p>{t("activities.sub")}</p>
         </div>
       </section>
 
       {ACTIVITIES.map((a, i) => {
-        const images = activityImages(a.slug);
+        const title = t(`activity.${a.slug}.title`);
+        const images = activityImages(a.slug).map((img) => ({ ...img, alt: title }));
         const photo = images.length > 0 && (
           <button type="button" className="photo-card" onClick={() => setViewer({ images, index: 0 })}>
-            <img src={images[0].src} alt={a.title} loading="lazy" decoding="async" />
-            {images.length > 1 && <span>+{images.length - 1} ფოტო ↗</span>}
+            <img src={images[0].src} alt={title} loading="lazy" decoding="async" />
+            {images.length > 1 && <span>{t("plural.photo", { n: images.length - 1 })} ↗</span>}
           </button>
         );
         return (
@@ -29,8 +32,8 @@ export default function ActivitiesPage() {
             <div className="wrap two-col">
               {i % 2 === 1 && photo}
               <div>
-                <h2>{a.title}</h2>
-                <p className="lead">{a.text}</p>
+                <h2>{title}</h2>
+                <p className="lead">{t(`activity.${a.slug}.text`)}</p>
                 {a.details.length > 0 && (
                   <div className="chips">
                     {a.details.map((d) => (
