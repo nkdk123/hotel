@@ -38,7 +38,7 @@ All of this makes communication with the hotel easier for everyone.
 
 ## Live demo
 
-**Live demo: https://hotel-demo-nkdk.netlify.app**
+**Live demo:** [https://hotel-demo-nkdk.netlify.app](https://hotel-demo-nkdk.netlify.app)
 
 The API is hosted on Render's free plan, so the first request after a period of inactivity can take about 50 seconds while the server wakes up.
 
